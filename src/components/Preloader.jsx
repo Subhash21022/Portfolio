@@ -4,26 +4,29 @@ import './Preloader.css';
 
 export default function Preloader({ onComplete }) {
   const containerRef = useRef(null);
-  const logoWrapRef = useRef(null);
-  const ringRef = useRef(null);
-  const outerSRef = useRef(null);
-  const innerSRef = useRef(null);
+  const stageRef = useRef(null);
+  const bracketsRef = useRef(null);
+  const arcRef = useRef(null);
+  const glowRef = useRef(null);
+  const scanRef = useRef(null);
+  const logoImgRef = useRef(null);
 
   useEffect(() => {
-    const outer = outerSRef.current;
-    const inner = innerSRef.current;
-    const outerLen = outer ? outer.getTotalLength() : 280;
-    const innerLen = inner ? inner.getTotalLength() : 260;
+    const arc = arcRef.current;
+    const arcLen = arc ? arc.getTotalLength() : 280;
 
-    if (outer) {
-      gsap.set(outer, { strokeDasharray: outerLen, strokeDashoffset: outerLen });
-    }
-    if (inner) {
-      gsap.set(inner, { strokeDasharray: innerLen, strokeDashoffset: innerLen });
+    if (arc) {
+      gsap.set(arc, { strokeDasharray: arcLen, strokeDashoffset: arcLen });
     }
 
-    gsap.set(logoWrapRef.current, { scale: 0.78, opacity: 0 });
-    gsap.set(ringRef.current, { scale: 0.72, opacity: 0, rotation: -30 });
+    gsap.set(bracketsRef.current, { scale: 1.08, opacity: 0 });
+    gsap.set(glowRef.current, { scale: 0.85, opacity: 0 });
+    gsap.set(logoImgRef.current, {
+      scale: 0.94,
+      opacity: 0,
+      filter: 'blur(6px)',
+    });
+    gsap.set(scanRef.current, { yPercent: -120, opacity: 0 });
 
     const tl = gsap.timeline({
       onComplete: () => {
@@ -31,54 +34,80 @@ export default function Preloader({ onComplete }) {
       },
     });
 
-    tl.to(logoWrapRef.current, {
+    tl.to(bracketsRef.current, {
       scale: 1,
       opacity: 1,
-      duration: 0.28,
-      ease: 'expo.out',
+      duration: 0.5,
+      ease: 'power3.out',
     })
       .to(
-        ringRef.current,
+        arc,
+        {
+          strokeDashoffset: 0,
+          duration: 0.8,
+          ease: 'power2.inOut',
+        },
+        0.05
+      )
+      .to(
+        logoImgRef.current,
         {
           scale: 1,
           opacity: 1,
-          rotation: 120,
-          duration: 0.85,
-          ease: 'power2.inOut',
-        },
-        0
-      )
-      .to(
-        outer,
-        {
-          strokeDashoffset: 0,
+          filter: 'blur(0px)',
           duration: 0.65,
-          ease: 'power2.inOut',
+          ease: 'power3.out',
         },
-        0.08
+        0.12
       )
       .to(
-        inner,
+        glowRef.current,
         {
-          strokeDashoffset: 0,
+          scale: 1,
+          opacity: 0.55,
           duration: 0.55,
           ease: 'power2.out',
         },
-        0.24
+        0.2
       )
-      .to(logoWrapRef.current, {
-        scale: 1.14,
-        duration: 0.22,
-        ease: 'power2.out',
-      })
+      .fromTo(
+        scanRef.current,
+        { yPercent: -120, opacity: 0 },
+        {
+          yPercent: 220,
+          opacity: 0.9,
+          duration: 0.7,
+          ease: 'power2.inOut',
+        },
+        0.35
+      )
+      .to(
+        scanRef.current,
+        {
+          opacity: 0,
+          duration: 0.2,
+          ease: 'power1.out',
+        },
+        0.9
+      )
+      .to(
+        stageRef.current,
+        {
+          scale: 1.03,
+          opacity: 0,
+          duration: 0.42,
+          ease: 'power2.inOut',
+        },
+        1.15
+      )
       .to(
         containerRef.current,
         {
-          yPercent: -100,
-          duration: 0.58,
-          ease: 'expo.inOut',
+          opacity: 0,
+          duration: 0.45,
+          ease: 'power2.out',
         },
-        '-=0.04'
+        1.24
       );
 
     return () => {
@@ -88,39 +117,37 @@ export default function Preloader({ onComplete }) {
 
   return (
     <div ref={containerRef} className="preloader" aria-hidden="true">
-      <div ref={logoWrapRef} className="preloader__logo-wrap">
-        <svg ref={ringRef} className="preloader__ring" viewBox="0 0 100 100" fill="none">
+      <div ref={stageRef} className="preloader__logo-wrap">
+        <div ref={glowRef} className="preloader__aura" />
+
+        <svg ref={bracketsRef} className="preloader__frame" viewBox="0 0 180 180" fill="none">
+          {/* Minimal optical corner reticles */}
+          <path d="M 14 34 L 14 14 L 34 14" stroke="rgba(210, 255, 0, 0.55)" strokeWidth="1.4" />
+          <path d="M 146 14 L 166 14 L 166 34" stroke="rgba(210, 255, 0, 0.55)" strokeWidth="1.4" />
+          <path d="M 14 146 L 14 166 L 34 166" stroke="rgba(210, 255, 0, 0.55)" strokeWidth="1.4" />
+          <path d="M 146 166 L 166 166 L 166 146" stroke="rgba(210, 255, 0, 0.55)" strokeWidth="1.4" />
+
+          {/* Thin orbital lock arc */}
           <circle
-            cx="50"
-            cy="50"
-            r="44"
-            stroke="rgba(210, 255, 0, 0.24)"
-            strokeWidth="1.25"
-            strokeDasharray="6 6"
+            ref={arcRef}
+            cx="90"
+            cy="90"
+            r="74"
+            stroke="rgba(244, 244, 237, 0.14)"
+            strokeWidth="1"
           />
-          <circle cx="50" cy="6" r="2.5" fill="#d2ff00" />
         </svg>
 
-        <svg className="preloader__s-logo" viewBox="0 0 100 120" fill="none">
-          {/* Outer lime S ribbon */}
-          <path
-            ref={outerSRef}
-            d="M 74 30 C 74 16, 61 12, 49 12 C 33 12, 24 21, 24 35 C 24 49, 38 54, 52 59 C 67 64, 77 70, 77 85 C 77 100, 64 108, 48 108 C 34 108, 23 100, 23 88"
-            stroke="#d2ff00"
-            strokeWidth="7.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
+        <div className="preloader__scan-box">
+          <img
+            ref={logoImgRef}
+            src="/logo-s.png"
+            alt="S logo"
+            className="preloader__s-img"
+            decoding="sync"
           />
-          {/* Inner off-white core stroke */}
-          <path
-            ref={innerSRef}
-            d="M 74 30 C 74 16, 61 12, 49 12 C 33 12, 24 21, 24 35 C 24 49, 38 54, 52 59 C 67 64, 77 70, 77 85 C 77 100, 64 108, 48 108 C 34 108, 23 100, 23 88"
-            stroke="#f4f4ed"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
+          <div ref={scanRef} className="preloader__scanline" />
+        </div>
       </div>
     </div>
   );

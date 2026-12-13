@@ -6,30 +6,70 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  will-change: transform;
+  will-change: opacity;
 }
 
 .preloader__logo-wrap {
   position: relative;
-  width: 96px;
-  height: 96px;
+  width: clamp(168px, 22vw, 212px);
+  height: clamp(168px, 22vw, 212px);
   display: flex;
   align-items: center;
   justify-content: center;
   will-change: transform, opacity;
 }
 
-.preloader__ring {
+.preloader__aura {
+  position: absolute;
+  width: 68%;
+  height: 68%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(210, 255, 0, 0.16) 0%, rgba(210, 255, 0, 0) 70%);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.preloader__frame {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+  pointer-events: none;
   will-change: transform, opacity;
 }
 
-.preloader__s-logo {
+.preloader__scan-box {
   position: relative;
-  width: 54px;
-  height: 64px;
-  filter: drop-shadow(0 0 14px rgba(210, 255, 0, 0.4));
+  width: clamp(112px, 14vw, 138px);
+  height: clamp(112px, 14vw, 138px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.preloader__s-img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  pointer-events: none;
+  will-change: transform, opacity, filter;
+}
+
+.preloader__scanline {
+  position: absolute;
+  left: -8%;
+  right: -8%;
+  height: 2px;
+  top: 28%;
+  background: linear-gradient(
+    90deg,
+    rgba(210, 255, 0, 0) 0%,
+    rgba(210, 255, 0, 0.9) 50%,
+    rgba(210, 255, 0, 0) 100%
+  );
+  box-shadow: 0 0 12px rgba(210, 255, 0, 0.65);
+  pointer-events: none;
+  will-change: transform, opacity;
 }

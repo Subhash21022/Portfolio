@@ -1,7 +1,9 @@
 .streaks {
+  position: relative;
+  overflow: hidden;
   background: var(--bg-dark);
   color: var(--ink-light);
-  padding: clamp(5rem, 10vw, 8.5rem) 0;
+  padding: var(--section-py) 0;
   border-top: 1px solid var(--border-dark);
 }
 
@@ -421,9 +423,13 @@
   color: var(--ink-light);
 }
 
-@media (max-width: 1120px) {
+@media (max-width: 1140px) {
   .streaks__platforms {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .streaks__platform-card:last-child {
+    grid-column: 1 / -1;
   }
 
   .streaks__card-heatmap-grid {
@@ -438,6 +444,16 @@
 @media (max-width: 960px) {
   .streaks__summary-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .streaks__platforms {
+    grid-template-columns: 1fr;
+  }
+
+  .streaks__platform-card:last-child {
+    grid-column: auto;
   }
 }
 

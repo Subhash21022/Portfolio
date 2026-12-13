@@ -11,7 +11,7 @@
   padding: 2rem;
   visibility: hidden;
   opacity: 0;
-  pointer-events: all;
+  pointer-events: none;
   will-change: transform;
 }
 
@@ -24,10 +24,11 @@
 }
 
 .sig-transition__target {
+  margin-top: 0.4rem;
   font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
   color: var(--ink-light-muted);
 }
@@ -43,9 +44,9 @@
   font-family: 'Sacramento', cursive;
   font-size: clamp(4.2rem, 11vw, 8.8rem);
   font-weight: 400;
-  line-height: 1.05;
+  line-height: 1.08;
   color: var(--ink-light);
-  padding: 0 0.35em;
+  padding: 0.14em 0.35em;
   transform: rotate(-3deg);
   text-shadow: 0 0 28px rgba(210, 255, 0, 0.22);
   white-space: nowrap;

@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowDownRight, Flame } from 'lucide-react';
+import HeroBackground from './HeroBackground';
 import './Hero.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -9,88 +10,104 @@ gsap.registerPlugin(ScrollTrigger);
 export default function Hero({ profile, isReady, onNavigate }) {
   const heroRef = useRef(null);
   const gridRef = useRef(null);
-  const marqueeTrackRef = useRef(null);
+  const glowRef = useRef(null);
+  const pointerRef = useRef({ x: -9999, y: -9999 });
 
   useEffect(() => {
     if (!isReady) return;
 
     const ctx = gsap.context(() => {
       gsap.from('.hero__reveal-line', {
-        yPercent: 115,
-        duration: 0.95,
-        stagger: 0.1,
+        yPercent: 112,
+        duration: 0.9,
+        stagger: 0.09,
         ease: 'expo.out',
         clearProps: 'transform',
       });
 
       gsap.from('.hero__fade', {
         opacity: 0,
-        y: 22,
-        duration: 0.8,
+        y: 20,
+        duration: 0.75,
         stagger: 0.08,
-        delay: 0.2,
+        delay: 0.16,
         ease: 'power3.out',
+        clearProps: 'transform',
       });
 
-      // Subtle scroll parallax on the hero typography & racing grid
+      // Controlled scroll parallax on the hero centerpiece
       gsap.to('.hero__name-wrap', {
-        yPercent: 18,
-        opacity: 0.3,
+        yPercent: 12,
+        opacity: 0.45,
         ease: 'none',
         scrollTrigger: {
           trigger: heroRef.current,
           start: 'top top',
-          end: 'bottom top',
+          end: 'bottom 20%',
           scrub: true,
         },
       });
 
-      // Continuous kinetic marquee accelerated slightly by scroll velocity
-      const marqueeAnim = gsap.to(marqueeTrackRef.current, {
-        xPercent: -50,
-        repeat: -1,
-        duration: 24,
-        ease: 'none',
-      });
-
+      // Reveal cursive "ML / Student" when scrolling down in Hero
       ScrollTrigger.create({
         trigger: heroRef.current,
-        start: 'top top',
+        start: 'top -20px',
         end: 'bottom top',
-        onUpdate: (self) => {
-          const velocityBoost = Math.min(Math.abs(self.getVelocity()) / 400, 3);
-          gsap.to(marqueeAnim, {
-            timeScale: 1 + velocityBoost,
-            duration: 0.3,
-            overwrite: true,
-          });
-        },
+        toggleClass: { targets: '.hero__ml-slot', className: 'is-scrolled' },
       });
     }, heroRef);
 
     return () => ctx.revert();
   }, [isReady]);
 
-  // Mouse-reactive subtle grid drift
+  // Mouse-reactive grid, ambient spotlight, and neural canvas pointer tracking
   const handleMouseMove = (e) => {
-    if (!gridRef.current) return;
+    const rect = heroRef.current?.getBoundingClientRect();
+    if (rect) {
+      pointerRef.current = {
+        x: e.clientX - rect.left,
+        y: e.clientY - rect.top,
+      };
+    }
+
     const { innerWidth, innerHeight } = window;
-    const x = (e.clientX / innerWidth - 0.5) * 18;
-    const y = (e.clientY / innerHeight - 0.5) * 18;
-    gsap.to(gridRef.current, {
-      x,
-      y,
-      duration: 0.8,
-      ease: 'power2.out',
-    });
+    const x = (e.clientX / innerWidth - 0.5) * 16;
+    const y = (e.clientY / innerHeight - 0.5) * 16;
+
+    if (gridRef.current) {
+      gsap.to(gridRef.current, {
+        x,
+        y,
+        duration: 0.8,
+        ease: 'power2.out',
+      });
+    }
+
+    if (glowRef.current) {
+      gsap.to(glowRef.current, {
+        x: x * 2,
+        y: y * 2,
+        duration: 1.0,
+        ease: 'power2.out',
+      });
+    }
   };
 
-  const marqueeDoubled = [...profile.marqueeItems, ...profile.marqueeItems];
+  const handleMouseLeave = () => {
+    pointerRef.current = { x: -9999, y: -9999 };
+  };
 
   return (
-    <section id="hero" ref={heroRef} className="hero" onMouseMove={handleMouseMove}>
+    <section
+      id="hero"
+      ref={heroRef}
+      className="hero"
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+    >
       <div ref={gridRef} className="hero__grid" aria-hidden="true" />
-      <div className="hero__glow" aria-hidden="true" />
+      <div ref={glowRef} className="hero__glow" aria-hidden="true" />
+      <HeroBackground pointerRef={pointerRef} />
 
       <div className="container hero__content">
         <div className="hero__meta hero__fade">
@@ -98,7 +115,7 @@ export default function Hero({ profile, isReady, onNavigate }) {
           <span className="hero__location">{profile.location}</span>
         </div>
 
-        {/* Pure typographic centerpiece (ready for future photo slot via profile.photoUrl) */}
+        {/* Typographic centerpiece (ready for future photo slot via profile.photoUrl) */}
         <div className="hero__name-wrap">
           {profile.photoUrl && (
             <div className="hero__photo-slot">
@@ -116,37 +133,58 @@ export default function Hero({ profile, isReady, onNavigate }) {
           </h1>
         </div>
 
+        {/* Unified editorial composition: description + CTAs paired with identity telemetry */}
         <div className="hero__bottom hero__fade">
-          <p className="hero__statement">{profile.heroStatement}</p>
+          <div className="hero__cta-cluster">
+            <p className="hero__statement">{profile.heroStatement}</p>
 
-          <div className="hero__actions">
-            <button
-              type="button"
-              className="btn-kinetic"
-              onClick={() => onNavigate('projects')}
-              data-cursor="WORK"
-            >
-              EXPLORE PROJECTS <ArrowDownRight size={16} />
-            </button>
-            <button
-              type="button"
-              className="btn-kinetic btn-kinetic--ghost"
-              onClick={() => onNavigate('streaks')}
-              data-cursor="STATS"
-            >
-              <Flame size={15} /> CODING STREAKS
-            </button>
+            <div className="hero__actions">
+              <button
+                type="button"
+                className="btn-kinetic"
+                onClick={() => onNavigate('projects')}
+                data-cursor="WORK"
+              >
+                EXPLORE PROJECTS <ArrowDownRight size={16} />
+              </button>
+              <button
+                type="button"
+                className="btn-kinetic btn-kinetic--ghost"
+                onClick={() => onNavigate('streaks')}
+                data-cursor="STATS"
+              >
+                <Flame size={15} /> CODING STREAKS
+              </button>
+            </div>
+          </div>
+
+          <div className="hero__ml-slot" aria-label="ML Student">
+            <span className="hero__ml-text">
+              <span className="hero__ml-line">ML</span>
+              <span className="hero__ml-line">Student</span>
+            </span>
           </div>
         </div>
       </div>
 
-      {/* Racing-inspired kinetic marquee strip */}
-      <div className="hero__marquee" aria-hidden="true">
-        <div ref={marqueeTrackRef} className="hero__marquee-track">
-          {marqueeDoubled.map((item, idx) => (
-            <span key={`${item}-${idx}`} className="hero__marquee-item">
-              {item} <span className="hero__marquee-sep">//</span>
-            </span>
+      {/* Seamless infinite achievement ticker */}
+      <div className="hero__marquee" aria-label="Key achievements ticker">
+        <div className="hero__marquee-track">
+          {[0, 1].map((copyIdx) => (
+            <div
+              key={copyIdx}
+              className="hero__marquee-group"
+              aria-hidden={copyIdx === 1}
+            >
+              {profile.marqueeItems.map((item, idx) => (
+                <span key={`${copyIdx}-${idx}`} className="hero__marquee-item">
+                  <span className="hero__marquee-text">{item}</span>
+                  <span className="hero__marquee-sep" aria-hidden="true">
+                    //
+                  </span>
+                </span>
+              ))}
+            </div>
           ))}
         </div>
       </div>

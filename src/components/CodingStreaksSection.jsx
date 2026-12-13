@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowUpRight, Flame, GitCommitHorizontal, RefreshCw, Trophy, Zap } from 'lucide-react';
+import { ArrowUpRight, Flame, GitCommitHorizontal, Trophy, Zap } from 'lucide-react';
 import { generateHeatmapData, getContestHistory } from '../data/portfolioData';
 import RatingGraph from './RatingGraph';
+import SectionBackdrop from './SectionBackdrop';
 import './CodingStreaksSection.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -38,14 +39,12 @@ export default function CodingStreaksSection({ streaks }) {
   const [liveAcSolved, setLiveAcSolved] = useState(null);
   const acHistory = useMemo(() => getContestHistory().atcoder, []);
   const lcHistory = useMemo(() => getContestHistory().leetcode, []);
-  const [syncStatus, setSyncStatus] = useState('SYNCED');
 
   // Live refresh from public CORS-friendly GitHub & Kenkoooo AtCoder endpoints on mount
   useEffect(() => {
     let cancelled = false;
 
     async function fetchLiveTelemetry() {
-      setSyncStatus('SYNCING');
       try {
         const [ghUserRes, ghCalRes, acRankRes] = await Promise.allSettled([
           fetch('https://api.github.com/users/Subhash21022'),
@@ -92,10 +91,8 @@ export default function CodingStreaksSection({ streaks }) {
             setLiveAcSolved(ac.count);
           }
         }
-
-        setSyncStatus('LIVE');
       } catch {
-        if (!cancelled) setSyncStatus('CACHED');
+        // Keep cached snapshot on network failure
       }
     }
 
@@ -237,20 +234,13 @@ export default function CodingStreaksSection({ streaks }) {
 
   return (
     <section id="streaks" ref={sectionRef} className="streaks">
+      <SectionBackdrop variant="streaks" />
       <div className="container">
         <div className="streaks__header">
           <div>
-            <span className="section-label">
-              02 // CODING TELEMETRY{' '}
-              <span className="streaks__sync-pill">
-                <RefreshCw size={11} /> {syncStatus}
-              </span>
-            </span>
+            <span className="section-label">02 // CODING TELEMETRY</span>
             <h2 className="display-heading streaks__title">LEETCODE, ATCODER &amp; GITHUB</h2>
           </div>
-          <p className="streaks__subtitle">
-            Real telemetry &amp; 20-week activity heatmaps synced to @subhash21022, @Subhashb21022, and GitHub.
-          </p>
         </div>
 
         {/* Summary KPI Strip */}

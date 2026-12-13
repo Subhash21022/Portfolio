@@ -1,0 +1,162 @@
+.cert-hover-trigger {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  width: fit-content;
+  max-width: 100%;
+  cursor: pointer;
+  outline: none;
+  border-radius: 2px;
+  transition: color 0.22s ease;
+}
+
+.cert-hover-trigger__text {
+  text-decoration: none;
+  transition: color 0.22s ease;
+}
+
+.cert-hover-trigger--dark:hover .cert-hover-trigger__text,
+.cert-hover-trigger--dark:focus-visible .cert-hover-trigger__text {
+  color: var(--lime);
+}
+
+.cert-hover-trigger__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.26rem;
+  padding: 0.16rem 0.44rem;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  vertical-align: middle;
+  border: 1px solid rgba(210, 255, 0, 0.36);
+  background: rgba(210, 255, 0, 0.1);
+  color: var(--lime);
+  transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+}
+
+.cert-hover-trigger--light .cert-hover-trigger__pill {
+  border-color: rgba(17, 17, 18, 0.2);
+  background: rgba(17, 17, 18, 0.06);
+  color: #111112;
+}
+
+.cert-hover-trigger:hover .cert-hover-trigger__pill,
+.cert-hover-trigger:focus-visible .cert-hover-trigger__pill {
+  background: var(--lime);
+  border-color: #111112;
+  color: #111112;
+}
+
+.cert-hover-frame {
+  position: fixed;
+  z-index: 950;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+  background: #111112;
+  border: 1px solid rgba(210, 255, 0, 0.52);
+  box-shadow:
+    0 24px 56px rgba(0, 0, 0, 0.62),
+    0 0 0 1px rgba(244, 244, 237, 0.08);
+  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+  animation: certFrameIn 0.2s var(--ease-expo) forwards;
+}
+
+@keyframes certFrameIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.cert-hover-frame__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0 2px 8px;
+  border-bottom: 1px solid rgba(244, 244, 237, 0.14);
+  margin-bottom: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.cert-hover-frame__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--lime);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.cert-hover-frame__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--lime);
+}
+
+.cert-hover-frame__meta {
+  color: var(--ink-light-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cert-hover-frame__mat {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+  background: #ffffff;
+  border: 1px solid rgba(17, 17, 18, 0.18);
+  overflow: hidden;
+}
+
+.cert-hover-frame__mat--dark {
+  background: #141517;
+  border: 1px solid rgba(244, 244, 237, 0.22);
+}
+
+.cert-hover-frame__img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(100vh - 180px);
+  object-fit: contain;
+  image-rendering: auto;
+}
+
+.cert-hover-frame__foot {
+  padding: 7px 2px 1px;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-light);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cert-hover-frame {
+    animation: none;
+  }
+}

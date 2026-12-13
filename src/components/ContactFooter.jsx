@@ -1,10 +1,9 @@
 import { useState } from 'react';
-import { ArrowUp, ArrowUpRight, Check, Copy } from 'lucide-react';
+import { ArrowUp, Check, Copy, FileText } from 'lucide-react';
+import SectionBackdrop from './SectionBackdrop';
 import './ContactFooter.css';
 
-const CURRENT_YEAR = new Date().getFullYear();
-
-export default function ContactFooter({ profile, socials, onNavigate }) {
+export default function ContactFooter({ profile, onNavigate }) {
   const [copied, setCopied] = useState(false);
 
   const handleCopyEmail = async () => {
@@ -19,9 +18,10 @@ export default function ContactFooter({ profile, socials, onNavigate }) {
 
   return (
     <footer id="contact" className="footer">
+      <SectionBackdrop variant="contact" />
       <div className="container">
         <div className="footer__top">
-          <span className="section-label">05 // CONTACT</span>
+          <span className="section-label">06 // CONTACT</span>
           <button
             type="button"
             className="footer__back-top"
@@ -57,31 +57,16 @@ export default function ContactFooter({ profile, socials, onNavigate }) {
               )}
             </button>
 
-            <a href={`mailto:${profile.email}`} className="btn-kinetic btn-kinetic--ghost">
-              OPEN MAIL APP <ArrowUpRight size={16} />
+            <a
+              href="/SUBHASH_B_Resume.pdf"
+              target="_blank"
+              rel="noreferrer"
+              className="btn-kinetic btn-kinetic--ghost"
+              data-cursor="RESUME"
+            >
+              <FileText size={15} /> VIEW RESUME
             </a>
           </div>
-        </div>
-
-        <div className="footer__bottom">
-          <div className="footer__socials">
-            {socials.map((item) => (
-              <a
-                key={item.label}
-                href={item.url}
-                target="_blank"
-                rel="noreferrer"
-                className="footer__social-link"
-                data-cursor="OPEN"
-              >
-                {item.label} <ArrowUpRight size={14} />
-              </a>
-            ))}
-          </div>
-
-          <p className="footer__copy">
-            {profile.monogram} — {profile.firstName} {profile.lastName} &copy; {CURRENT_YEAR}
-          </p>
         </div>
       </div>
     </footer>

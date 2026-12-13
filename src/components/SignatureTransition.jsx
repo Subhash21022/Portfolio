@@ -89,10 +89,6 @@ export default function SignatureTransition({ request, signatureName, onMidpoint
   return (
     <div ref={overlayRef} className="sig-transition" aria-hidden="true">
       <div className="sig-transition__inner">
-        <span ref={labelRef} className="sig-transition__target">
-          NAVIGATING TO // {request?.label || 'SECTION'}
-        </span>
-
         <div className="sig-transition__stage">
           <div ref={sigTextRef} className="sig-transition__name">
             {signatureName}
@@ -112,6 +108,10 @@ export default function SignatureTransition({ request, signatureName, onMidpoint
               strokeLinecap="round"
             />
           </svg>
+
+          <span ref={labelRef} className="sig-transition__target">
+            LOADING
+          </span>
         </div>
       </div>
     </div>
