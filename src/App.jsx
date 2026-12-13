@@ -35,103 +35,147 @@ function toTitleSignature(first, last) {
 
 export default function App() {
   const lenisRef = useRef(null);
+  const activeSectionRef = useRef('hero');
+  const scrollRafRef = useRef(0);
   const [preloaderDone, setPreloaderDone] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
-  const [scrollProgress, setScrollProgress] = useState(0);
   const [transitionReq, setTransitionReq] = useState(null);
 
-  const detectActiveSection = useCallback(() => {
-    const viewBottom = window.innerHeight;
-    const docHeight = document.documentElement.scrollHeight;
-
-    if (window.scrollY <= 40) {
-      setActiveSection('hero');
-      return;
+  const commitActiveSection = useCallback((nextId) => {
+    if (nextId !== activeSectionRef.current) {
+      activeSectionRef.current = nextId;
+      setActiveSection(nextId);
     }
-
-    if (window.scrollY + viewBottom >= docHeight - 8) {
-      setActiveSection('contact');
-      return;
-    }
-
-    const navBottom = 64;
-    const focalY = navBottom + Math.min(200, Math.round((viewBottom - navBottom) * 0.28));
-
-    let currentId = 'hero';
-    for (const id of SECTION_IDS) {
-      const el = document.getElementById(id);
-      if (!el) continue;
-      const rect = el.getBoundingClientRect();
-      if (rect.top <= focalY) {
-        currentId = id;
-      }
-    }
-
-    setActiveSection(currentId);
   }, []);
 
-  // Initialize Lenis inertial smooth scrolling and sync with GSAP ScrollTrigger
+  const syncScrollMetrics = useCallback(
+    (explicitProgress) => {
+      const viewBottom = window.innerHeight;
+      const docHeight = document.documentElement.scrollHeight;
+      const maxScroll = Math.max(1, docHeight - viewBottom);
+      const progress =
+        typeof explicitProgress === 'number'
+          ? explicitProgress
+          : Math.min(1, Math.max(0, window.scrollY / maxScroll));
+
+      document.documentElement.style.setProperty('--scroll-progress', progress.toFixed(4));
+
+      if (window.scrollY <= 40) {
+        commitActiveSection('hero');
+        return;
+      }
+
+      if (window.scrollY + viewBottom >= docHeight - 8) {
+        commitActiveSection('contact');
+        return;
+      }
+
+      const navBottom = 64;
+      const focalY = navBottom + Math.min(200, Math.round((viewBottom - navBottom) * 0.28));
+
+      let currentId = 'hero';
+      for (const id of SECTION_IDS) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= focalY) {
+          currentId = id;
+        }
+      }
+
+      commitActiveSection(currentId);
+    },
+    [commitActiveSection]
+  );
+
+  // Initialize Lenis inertial scrolling on fine-pointer desktop/laptops, native scroll on touch devices
   useEffect(() => {
-    const lenis = new Lenis({
-      duration: 1.15,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-      touchMultiplier: 1.5,
-    });
+    const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    lenisRef.current = lenis;
+    let lenis = null;
+    let tickerFn = null;
 
-    const onLenisScroll = ({ progress }) => {
-      ScrollTrigger.update();
-      setScrollProgress(progress || 0);
-      detectActiveSection();
+    if (!isCoarsePointer && !reducedMotion) {
+      lenis = new Lenis({
+        duration: 0.95,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true,
+        syncTouch: false,
+      });
+
+      lenisRef.current = lenis;
+
+      lenis.on('scroll', ({ progress }) => {
+        ScrollTrigger.update();
+        syncScrollMetrics(progress || 0);
+      });
+
+      tickerFn = (time) => {
+        lenis.raf(time * 1000);
+      };
+
+      gsap.ticker.add(tickerFn);
+      gsap.ticker.lagSmoothing(0);
+    }
+
+    const onNativeScroll = () => {
+      if (lenisRef.current) return;
+      if (scrollRafRef.current) return;
+      scrollRafRef.current = requestAnimationFrame(() => {
+        scrollRafRef.current = 0;
+        syncScrollMetrics();
+      });
     };
 
-    lenis.on('scroll', onLenisScroll);
-
-    const tickerFn = (time) => {
-      lenis.raf(time * 1000);
+    const onResize = () => {
+      syncScrollMetrics();
     };
 
-    gsap.ticker.add(tickerFn);
-    gsap.ticker.lagSmoothing(0);
-
-    window.addEventListener('scroll', detectActiveSection, { passive: true });
-    window.addEventListener('resize', detectActiveSection);
-    const rafId = requestAnimationFrame(detectActiveSection);
+    window.addEventListener('scroll', onNativeScroll, { passive: true });
+    window.addEventListener('resize', onResize, { passive: true });
+    const rafId = requestAnimationFrame(() => syncScrollMetrics());
 
     if (document.fonts?.ready) {
       document.fonts.ready.then(() => {
         ScrollTrigger.refresh();
-        detectActiveSection();
+        syncScrollMetrics();
       });
     }
 
     return () => {
       cancelAnimationFrame(rafId);
-      window.removeEventListener('scroll', detectActiveSection);
-      window.removeEventListener('resize', detectActiveSection);
-      gsap.ticker.remove(tickerFn);
-      lenis.destroy();
+      cancelAnimationFrame(scrollRafRef.current);
+      window.removeEventListener('scroll', onNativeScroll);
+      window.removeEventListener('resize', onResize);
+      if (tickerFn) gsap.ticker.remove(tickerFn);
+      if (lenis) lenis.destroy();
       lenisRef.current = null;
     };
-  }, [detectActiveSection]);
+  }, [syncScrollMetrics]);
 
-  const scrollToSection = useCallback((sectionId, immediate = false) => {
-    const target = document.getElementById(sectionId);
-    if (!target) return;
+  const scrollToSection = useCallback(
+    (sectionId, immediate = false) => {
+      const target = document.getElementById(sectionId);
+      if (!target) return;
 
-    if (lenisRef.current) {
-      lenisRef.current.scrollTo(target, {
-        offset: sectionId === 'hero' ? 0 : -64,
-        immediate,
-        duration: immediate ? 0 : 1.1,
-      });
-    } else {
-      target.scrollIntoView({ behavior: immediate ? 'auto' : 'smooth' });
-    }
-    setActiveSection(sectionId);
-  }, []);
+      if (lenisRef.current) {
+        lenisRef.current.scrollTo(target, {
+          offset: sectionId === 'hero' ? 0 : -64,
+          immediate,
+          duration: immediate ? 0 : 0.95,
+        });
+      } else {
+        const y =
+          sectionId === 'hero'
+            ? 0
+            : Math.max(0, target.getBoundingClientRect().top + window.scrollY - 64);
+        window.scrollTo({ top: y, behavior: immediate ? 'auto' : 'smooth' });
+      }
+      commitActiveSection(sectionId);
+    },
+    [commitActiveSection]
+  );
 
   const handleNavbarNavigate = useCallback((sectionId, label) => {
     setTransitionReq({
@@ -146,10 +190,10 @@ export default function App() {
       scrollToSection(sectionId, true);
       requestAnimationFrame(() => {
         ScrollTrigger.refresh();
-        detectActiveSection();
+        syncScrollMetrics();
       });
     },
-    [scrollToSection, detectActiveSection]
+    [scrollToSection, syncScrollMetrics]
   );
 
   const handleTransitionComplete = useCallback(() => {
@@ -163,8 +207,6 @@ export default function App() {
 
   return (
     <>
-      <div className="noise-overlay" aria-hidden="true" />
-
       {!preloaderDone && <Preloader onComplete={() => setPreloaderDone(true)} />}
 
       <SignatureTransition
@@ -180,7 +222,6 @@ export default function App() {
         activeSection={activeSection}
         isReady={preloaderDone}
         onNavigate={handleNavbarNavigate}
-        progress={scrollProgress}
       />
 
       <main>

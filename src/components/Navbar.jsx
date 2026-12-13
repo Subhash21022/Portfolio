@@ -18,7 +18,6 @@ export default function Navbar({
   activeSection,
   isReady,
   onNavigate,
-  progress,
 }) {
   const headerRef = useRef(null);
   const [scrolled, setScrolled] = useState(false);
@@ -64,7 +63,7 @@ export default function Navbar({
 
   return (
     <header ref={headerRef} className={`navbar ${scrolled ? 'navbar--scrolled' : ''}`}>
-      <div className="navbar__progress" style={{ transform: `scaleX(${progress})` }} />
+      <div className="navbar__progress" />
 
       <div className="container navbar__inner">
         <button

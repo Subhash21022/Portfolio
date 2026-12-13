@@ -58,22 +58,32 @@
 
 .sec-bg__glow {
   position: absolute;
-  width: 460px;
-  height: 460px;
+  width: min(560px, 80vw);
+  height: min(560px, 80vw);
   border-radius: 999px;
-  filter: blur(75px);
+  pointer-events: none;
 }
 
 .sec-bg__glow--lime-left {
-  top: 18%;
-  left: -10%;
-  background: radial-gradient(circle, rgba(210, 255, 0, 0.09) 0%, transparent 70%);
+  top: 15%;
+  left: -12%;
+  background: radial-gradient(
+    circle,
+    rgba(210, 255, 0, 0.095) 0%,
+    rgba(210, 255, 0, 0.03) 40%,
+    transparent 70%
+  );
 }
 
 .sec-bg__glow--cyan-right {
-  bottom: 8%;
-  right: -8%;
-  background: radial-gradient(circle, rgba(56, 189, 248, 0.085) 0%, transparent 70%);
+  bottom: 6%;
+  right: -10%;
+  background: radial-gradient(
+    circle,
+    rgba(56, 189, 248, 0.085) 0%,
+    rgba(56, 189, 248, 0.025) 40%,
+    transparent 70%
+  );
 }
 
 /* Projects (Olive diagonal motorsport hatch) */

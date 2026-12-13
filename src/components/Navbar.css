@@ -25,7 +25,8 @@
   height: 2px;
   background: var(--lime);
   transform-origin: left center;
-  transform: scaleX(0);
+  transform: scaleX(var(--scroll-progress, 0));
+  will-change: transform;
   pointer-events: none;
 }
 
@@ -155,6 +156,12 @@
 }
 
 @media (max-width: 920px) {
+  .navbar--scrolled {
+    background: rgba(17, 17, 18, 0.96);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
   .navbar__links {
     display: none;
   }

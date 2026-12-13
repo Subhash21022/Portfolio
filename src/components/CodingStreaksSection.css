@@ -100,6 +100,7 @@
 
 .streaks__platform-card {
   position: relative;
+  min-width: 0;
   --card-accent: var(--lime);
   --mx: 50%;
   --my: 20%;
@@ -269,6 +270,7 @@
 
 /* Contest Rating / Weekly Trend Graph */
 .streaks__graph-box {
+  min-width: 0;
   background: rgba(10, 11, 9, 0.72);
   border: 1px solid var(--border-dark);
   padding: 0.85rem 0.9rem;
@@ -325,6 +327,7 @@
 
 /* Integrated Per-Card Heatmap */
 .streaks__card-heatmap {
+  min-width: 0;
   background: rgba(10, 11, 9, 0.72);
   border: 1px solid var(--border-dark);
   padding: 0.9rem;
@@ -458,7 +461,28 @@
 }
 
 @media (max-width: 520px) {
+  .streaks__platform-card {
+    padding: 1.15rem;
+    gap: 1.05rem;
+  }
+
   .streaks__metrics-row {
+    grid-template-columns: 1fr;
+  }
+
+  .streaks__card-heatmap-grid,
+  .streaks__card-heatmap-col {
+    gap: 2px;
+  }
+
+  .streaks__card-cell:hover {
+    transform: none;
+    outline: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .streaks__summary-grid {
     grid-template-columns: 1fr;
   }
 }

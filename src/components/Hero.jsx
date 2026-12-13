@@ -12,9 +12,13 @@ export default function Hero({ profile, isReady, onNavigate }) {
   const gridRef = useRef(null);
   const glowRef = useRef(null);
   const pointerRef = useRef({ x: -9999, y: -9999 });
+  const quickMoversRef = useRef(null);
 
   useEffect(() => {
     if (!isReady) return;
+
+    const isCoarse = window.matchMedia('(pointer: coarse)').matches;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const ctx = gsap.context(() => {
       gsap.from('.hero__reveal-line', {
@@ -35,20 +39,31 @@ export default function Hero({ profile, isReady, onNavigate }) {
         clearProps: 'transform',
       });
 
-      // Controlled scroll parallax on the hero centerpiece
-      gsap.to('.hero__name-wrap', {
-        yPercent: 12,
-        opacity: 0.45,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: heroRef.current,
-          start: 'top top',
-          end: 'bottom 20%',
-          scrub: true,
-        },
-      });
+      // Keep hero parallax lightweight on fine pointers only
+      if (!isCoarse && !reducedMotion) {
+        gsap.to('.hero__name-wrap', {
+          yPercent: 12,
+          opacity: 0.45,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: heroRef.current,
+            start: 'top top',
+            end: 'bottom 20%',
+            scrub: true,
+          },
+        });
+      }
 
-      // Reveal cursive "ML / Student" when scrolling down in Hero
+      if (!isCoarse && gridRef.current && glowRef.current) {
+        quickMoversRef.current = {
+          gx: gsap.quickTo(gridRef.current, 'x', { duration: 0.65, ease: 'power2.out' }),
+          gy: gsap.quickTo(gridRef.current, 'y', { duration: 0.65, ease: 'power2.out' }),
+          lx: gsap.quickTo(glowRef.current, 'x', { duration: 0.8, ease: 'power2.out' }),
+          ly: gsap.quickTo(glowRef.current, 'y', { duration: 0.8, ease: 'power2.out' }),
+        };
+      }
+
+      // Reveal "ML / Student" when scrolling down in Hero
       ScrollTrigger.create({
         trigger: heroRef.current,
         start: 'top -20px',
@@ -57,11 +72,15 @@ export default function Hero({ profile, isReady, onNavigate }) {
       });
     }, heroRef);
 
-    return () => ctx.revert();
+    return () => {
+      quickMoversRef.current = null;
+      ctx.revert();
+    };
   }, [isReady]);
 
   // Mouse-reactive grid, ambient spotlight, and neural canvas pointer tracking
   const handleMouseMove = (e) => {
+    if (!quickMoversRef.current) return;
     const rect = heroRef.current?.getBoundingClientRect();
     if (rect) {
       pointerRef.current = {
@@ -74,23 +93,10 @@ export default function Hero({ profile, isReady, onNavigate }) {
     const x = (e.clientX / innerWidth - 0.5) * 16;
     const y = (e.clientY / innerHeight - 0.5) * 16;
 
-    if (gridRef.current) {
-      gsap.to(gridRef.current, {
-        x,
-        y,
-        duration: 0.8,
-        ease: 'power2.out',
-      });
-    }
-
-    if (glowRef.current) {
-      gsap.to(glowRef.current, {
-        x: x * 2,
-        y: y * 2,
-        duration: 1.0,
-        ease: 'power2.out',
-      });
-    }
+    quickMoversRef.current.gx(x);
+    quickMoversRef.current.gy(y);
+    quickMoversRef.current.lx(x * 2);
+    quickMoversRef.current.ly(y * 2);
   };
 
   const handleMouseLeave = () => {

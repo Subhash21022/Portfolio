@@ -15,31 +15,41 @@ export default function HeroBackground({ pointerRef }) {
     let rafId = 0;
     let width = 0;
     let height = 0;
+    let inView = true;
+    let pageVisible = !document.hidden;
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const nodeCount = 38;
+    const isCoarseOrSmall =
+      window.matchMedia('(pointer: coarse)').matches || window.innerWidth <= 768;
+    const nodeCount = isCoarseOrSmall ? 20 : 34;
     const nodes = Array.from({ length: nodeCount }, (_, i) => ({
       x: ((i * 97) % 100) / 100,
       y: ((i * 53 + 17) % 100) / 100,
       vx: (((i % 5) - 2) * 0.00018) || 0.00012,
       vy: ((((i * 3) % 5) - 2) * 0.00016) || -0.00011,
       r: i % 6 === 0 ? 2.1 : 1.4,
+      px: 0,
+      py: 0,
     }));
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       const rect = canvas.parentElement.getBoundingClientRect();
       width = rect.width;
       height = rect.height;
-      canvas.width = width * dpr;
-      canvas.height = height * dpr;
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
 
     resize();
-    window.addEventListener('resize', resize);
+    window.addEventListener('resize', resize, { passive: true });
+
+    const pointerDistSq = 180 * 180;
+    const nearCursorDistSq = 200 * 200;
 
     const draw = () => {
+      rafId = 0;
       ctx.clearRect(0, 0, width, height);
       const mx = pointerRef?.current?.x ?? -9999;
       const my = pointerRef?.current?.y ?? -9999;
@@ -56,13 +66,17 @@ export default function HeroBackground({ pointerRef }) {
         n.py = n.y * height;
       }
 
-      // Connect close nodes + illuminate near pointer
       const maxDist = Math.min(width * 0.16, 190);
+      const maxDistSq = maxDist * maxDist;
+
       for (let i = 0; i < nodes.length; i += 1) {
         const a = nodes[i];
-        const daMouse = Math.hypot(a.px - mx, a.py - my);
+        const dxM = a.px - mx;
+        const dyM = a.py - my;
+        const daMouseSq = dxM * dxM + dyM * dyM;
 
-        if (daMouse < 180) {
+        if (daMouseSq < pointerDistSq) {
+          const daMouse = Math.sqrt(daMouseSq);
           const alpha = (1 - daMouse / 180) * 0.28;
           ctx.beginPath();
           ctx.moveTo(a.px, a.py);
@@ -74,9 +88,15 @@ export default function HeroBackground({ pointerRef }) {
 
         for (let j = i + 1; j < nodes.length; j += 1) {
           const b = nodes[j];
-          const dist = Math.hypot(a.px - b.px, a.py - b.py);
-          if (dist < maxDist) {
-            const nearCursor = daMouse < 200 || Math.hypot(b.px - mx, b.py - my) < 200;
+          const dx = a.px - b.px;
+          const dy = a.py - b.py;
+          const distSq = dx * dx + dy * dy;
+          if (distSq < maxDistSq) {
+            const dxBM = b.px - mx;
+            const dyBM = b.py - my;
+            const nearCursor =
+              daMouseSq < nearCursorDistSq || dxBM * dxBM + dyBM * dyBM < nearCursorDistSq;
+            const dist = Math.sqrt(distSq);
             const alpha = (1 - dist / maxDist) * (nearCursor ? 0.22 : 0.08);
             ctx.beginPath();
             ctx.moveTo(a.px, a.py);
@@ -89,23 +109,20 @@ export default function HeroBackground({ pointerRef }) {
           }
         }
 
-        // Draw node dot
-        const highlight = daMouse < 180;
+        const highlight = daMouseSq < pointerDistSq;
         ctx.beginPath();
         ctx.arc(a.px, a.py, highlight ? a.r + 0.8 : a.r, 0, Math.PI * 2);
         ctx.fillStyle = highlight ? 'rgba(210, 255, 0, 0.7)' : 'rgba(244, 244, 237, 0.22)';
         ctx.fill();
       }
 
-      if (!reducedMotion) {
+      if (!reducedMotion && inView && pageVisible) {
         rafId = requestAnimationFrame(draw);
       }
     };
 
-    draw();
-
     const gsapCtx = gsap.context(() => {
-      if (!reducedMotion && radarRef.current) {
+      if (!reducedMotion && !isCoarseOrSmall && radarRef.current) {
         gsap.to(radarRef.current, {
           rotation: 360,
           duration: 58,
@@ -114,7 +131,7 @@ export default function HeroBackground({ pointerRef }) {
           transformOrigin: '50% 50%',
         });
       }
-      if (!reducedMotion && contoursRef.current) {
+      if (!reducedMotion && !isCoarseOrSmall && contoursRef.current) {
         gsap.to(contoursRef.current, {
           y: -14,
           duration: 6,
@@ -125,8 +142,43 @@ export default function HeroBackground({ pointerRef }) {
       }
     });
 
+    const syncPlayback = () => {
+      const shouldRun = inView && pageVisible;
+      if (shouldRun) {
+        if (!rafId && !reducedMotion) rafId = requestAnimationFrame(draw);
+        gsapCtx.data?.forEach?.((t) => t.play?.());
+      } else {
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+        gsapCtx.data?.forEach?.((t) => t.pause?.());
+      }
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        inView = entry?.isIntersecting ?? true;
+        syncPlayback();
+      },
+      { threshold: 0.01 }
+    );
+    if (canvas.parentElement) {
+      observer.observe(canvas.parentElement);
+    }
+
+    const onVisChange = () => {
+      pageVisible = !document.hidden;
+      syncPlayback();
+    };
+    document.addEventListener('visibilitychange', onVisChange);
+
+    draw();
+
     return () => {
       cancelAnimationFrame(rafId);
+      observer.disconnect();
+      document.removeEventListener('visibilitychange', onVisChange);
       window.removeEventListener('resize', resize);
       gsapCtx.revert();
     };

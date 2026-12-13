@@ -56,8 +56,10 @@ export default function CertificateHoverTrigger({
   children,
 }) {
   const triggerRef = useRef(null);
+  const frameRef = useRef(null);
   const frameId = useId();
   const [open, setOpen] = useState(false);
+  const [touchPinned, setTouchPinned] = useState(false);
   const [coords, setCoords] = useState(null);
 
   const image = preview?.image;
@@ -86,19 +88,32 @@ export default function CertificateHoverTrigger({
     if (!open) return;
     const raf = requestAnimationFrame(updatePosition);
     window.addEventListener('scroll', updatePosition, { passive: true });
-    window.addEventListener('resize', updatePosition);
+    window.addEventListener('resize', updatePosition, { passive: true });
     const onKeyDown = (e) => {
-      if (e.key === 'Escape') setOpen(false);
+      if (e.key === 'Escape') {
+        setOpen(false);
+        setTouchPinned(false);
+      }
+    };
+    const onOutsidePointer = (e) => {
+      if (!touchPinned) return;
+      if (triggerRef.current?.contains(e.target) || frameRef.current?.contains(e.target)) {
+        return;
+      }
+      setOpen(false);
+      setTouchPinned(false);
     };
     window.addEventListener('keydown', onKeyDown);
+    document.addEventListener('pointerdown', onOutsidePointer, { passive: true });
 
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener('scroll', updatePosition);
       window.removeEventListener('resize', updatePosition);
       window.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('pointerdown', onOutsidePointer);
     };
-  }, [open, updatePosition]);
+  }, [open, touchPinned, updatePosition]);
 
   if (!image) {
     return <span className={className}>{children}</span>;
@@ -113,6 +128,24 @@ export default function CertificateHoverTrigger({
 
   const handleClose = () => {
     setOpen(false);
+    setTouchPinned(false);
+  };
+
+  const handleClick = (e) => {
+    const isCoarse = window.matchMedia('(pointer: coarse)').matches;
+    if (!isCoarse) return;
+    e.stopPropagation();
+    if (open && touchPinned) {
+      handleClose();
+    } else {
+      if (triggerRef.current) {
+        setCoords(
+          computeFramePosition(triggerRef.current.getBoundingClientRect(), orientation, ratio)
+        );
+      }
+      setTouchPinned(true);
+      setOpen(true);
+    }
   };
 
   return (
@@ -126,6 +159,7 @@ export default function CertificateHoverTrigger({
         onMouseLeave={handleClose}
         onFocus={handleOpen}
         onBlur={handleClose}
+        onClick={handleClick}
         data-cursor="CERT"
       >
         <span className="cert-hover-trigger__text">{children}</span>
@@ -138,9 +172,11 @@ export default function CertificateHoverTrigger({
         coords &&
         createPortal(
           <div
+            ref={frameRef}
             id={frameId}
             role="tooltip"
-            className={`cert-hover-frame cert-hover-frame--${orientation}`}
+            onClick={touchPinned ? handleClose : undefined}
+            className={`cert-hover-frame cert-hover-frame--${orientation} ${touchPinned ? 'is-pinned' : ''}`}
             style={{
               top: `${coords.top}px`,
               left: `${coords.left}px`,

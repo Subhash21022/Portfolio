@@ -42,23 +42,30 @@ export default function AboutSection({ about, socials, onNavigate }) {
   const sectionRef = useRef(null);
 
   useEffect(() => {
+    const isCoarse = window.matchMedia('(pointer: coarse)').matches;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     const ctx = gsap.context(() => {
-      // Subtle scroll-scrubbed headline word illumination
-      gsap.fromTo(
-        '.about__word',
-        { opacity: 0.22 },
-        {
-          opacity: 1,
-          stagger: 0.06,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: '.about__headline',
-            start: 'top 84%',
-            end: 'bottom 52%',
-            scrub: 0.5,
-          },
-        }
-      );
+      if (!isCoarse && !reducedMotion) {
+        // Subtle scroll-scrubbed headline word illumination on fine pointers
+        gsap.fromTo(
+          '.about__word',
+          { opacity: 0.22 },
+          {
+            opacity: 1,
+            stagger: 0.06,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: '.about__headline',
+              start: 'top 84%',
+              end: 'bottom 52%',
+              scrub: 0.5,
+            },
+          }
+        );
+      } else {
+        gsap.set('.about__word', { opacity: 1 });
+      }
 
       gsap.from('.about__stagger', {
         y: 26,

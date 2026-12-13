@@ -13,7 +13,11 @@ export default function SectionBackdrop({ variant }) {
     if (!el) return;
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reducedMotion) return;
+    const isCoarseOrSmall =
+      window.matchMedia('(pointer: coarse)').matches || window.innerWidth <= 900;
+    if (reducedMotion || isCoarseOrSmall) return;
+
+    let spinTween = null;
 
     const ctx = gsap.context(() => {
       const driftTarget = el.querySelector('.sec-bg__drift');
@@ -36,17 +40,33 @@ export default function SectionBackdrop({ variant }) {
 
       const spinTarget = el.querySelector('.sec-bg__spin');
       if (spinTarget) {
-        gsap.to(spinTarget, {
+        spinTween = gsap.to(spinTarget, {
           rotation: 360,
           duration: 64,
           repeat: -1,
           ease: 'none',
           transformOrigin: '50% 50%',
+          paused: true,
         });
       }
     }, wrapRef);
 
-    return () => ctx.revert();
+    let observer = null;
+    if (spinTween && el.parentElement) {
+      observer = new IntersectionObserver(
+        ([entry]) => {
+          if (entry?.isIntersecting) spinTween.play();
+          else spinTween.pause();
+        },
+        { threshold: 0.01 }
+      );
+      observer.observe(el.parentElement);
+    }
+
+    return () => {
+      observer?.disconnect();
+      ctx.revert();
+    };
   }, [variant]);
 
   if (variant === 'about') {

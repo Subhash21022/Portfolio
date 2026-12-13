@@ -8,7 +8,9 @@ export default function CustomCursor() {
   const [active, setActive] = useState(false);
 
   useEffect(() => {
-    const isTouch = window.matchMedia('(pointer: coarse)').matches;
+    const isTouch =
+      window.matchMedia('(pointer: coarse)').matches ||
+      window.matchMedia('(hover: none)').matches;
     if (isTouch || !cursorRef.current) return;
 
     const el = cursorRef.current;
@@ -17,18 +19,25 @@ export default function CustomCursor() {
     const xTo = gsap.quickTo(el, 'x', { duration: 0.22, ease: 'power3.out' });
     const yTo = gsap.quickTo(el, 'y', { duration: 0.22, ease: 'power3.out' });
 
+    let prevActive = false;
+    let prevLabel = '';
+
     const onMove = (e) => {
       gsap.set(el, { opacity: 1 });
       xTo(e.clientX);
       yTo(e.clientY);
 
       const target = e.target.closest('[data-cursor], a, button');
-      if (target) {
-        setActive(true);
-        setLabel(target.getAttribute('data-cursor') || '');
-      } else {
-        setActive(false);
-        setLabel('');
+      const nextActive = Boolean(target);
+      const nextLabel = target ? target.getAttribute('data-cursor') || '' : '';
+
+      if (nextActive !== prevActive) {
+        prevActive = nextActive;
+        setActive(nextActive);
+      }
+      if (nextLabel !== prevLabel) {
+        prevLabel = nextLabel;
+        setLabel(nextLabel);
       }
     };
 

@@ -69,6 +69,11 @@
   animation: certFrameIn 0.2s var(--ease-expo) forwards;
 }
 
+.cert-hover-frame.is-pinned {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
 @keyframes certFrameIn {
   from {
     opacity: 0;

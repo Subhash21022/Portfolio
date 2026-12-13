@@ -63,3 +63,18 @@
   flex-wrap: wrap;
   gap: 1rem;
 }
+
+@media (max-width: 560px) {
+  .footer__top {
+    margin-bottom: 2rem;
+  }
+
+  .footer__title {
+    font-size: clamp(3rem, 15vw, 4.4rem);
+  }
+
+  .footer__actions .btn-kinetic {
+    width: 100%;
+    justify-content: center;
+  }
+}
