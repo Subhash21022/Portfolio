@@ -1,7 +1,9 @@
-import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
+import { env } from 'node:process';
+import react from '@vitejs/plugin-react';
+import { defineConfig } from 'vite';
 
 // https://vite.dev/config/
 export default defineConfig({
+  base: env.GITHUB_PAGES === 'true' ? '/Portfolio-Main/' : '/',
   plugins: [react()],
-})
+});

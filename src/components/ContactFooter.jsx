@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ArrowUp, Check, Copy, FileText } from 'lucide-react';
+import { assetUrl } from '../utils/assetUrl';
 import SectionBackdrop from './SectionBackdrop';
 import './ContactFooter.css';
 
@@ -58,7 +59,7 @@ export default function ContactFooter({ profile, onNavigate }) {
             </button>
 
             <a
-              href="/SUBHASH_B_Resume.pdf"
+              href={assetUrl('/SUBHASH_B_Resume.pdf')}
               target="_blank"
               rel="noreferrer"
               className="btn-kinetic btn-kinetic--ghost"

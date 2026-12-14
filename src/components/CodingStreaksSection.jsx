@@ -178,39 +178,44 @@ export default function CodingStreaksSection({ streaks }) {
   useEffect(() => {
     const ctx = gsap.context(() => {
       gsap.from('.streaks__summary-card', {
-        y: 32,
+        y: 22,
         opacity: 0,
-        duration: 0.65,
-        stagger: 0.08,
+        duration: 0.5,
+        stagger: 0.06,
         ease: 'power3.out',
+        clearProps: 'transform,opacity',
         scrollTrigger: {
           trigger: '.streaks__summary-grid',
-          start: 'top 82%',
+          start: 'top 92%',
           once: true,
         },
       });
 
-      gsap.from('.streaks__platform-card', {
-        y: 40,
-        opacity: 0,
-        duration: 0.75,
-        stagger: 0.12,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: '.streaks__platforms',
-          start: 'top 80%',
-          once: true,
-        },
+      gsap.utils.toArray('.streaks__platform-card').forEach((card, idx) => {
+        gsap.from(card, {
+          y: 24,
+          opacity: 0,
+          duration: 0.52,
+          delay: window.innerWidth > 760 ? idx * 0.08 : 0,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: card,
+            start: 'top 92%',
+            once: true,
+          },
+        });
       });
 
       gsap.from('.streaks__bar-fill', {
         scaleX: 0,
-        duration: 0.9,
-        stagger: 0.06,
+        duration: 0.65,
+        stagger: 0.04,
         ease: 'expo.out',
+        clearProps: 'transform',
         scrollTrigger: {
           trigger: '.streaks__platforms',
-          start: 'top 76%',
+          start: 'top 90%',
           once: true,
         },
       });

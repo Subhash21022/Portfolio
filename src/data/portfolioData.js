@@ -1,5 +1,6 @@
 import realActivity from './realActivity.json';
 import contestHistory from './contestHistory.json';
+import { assetUrl } from '../utils/assetUrl';
 
 /**
  * PORTFOLIO DATA FOR SUBHASH B
@@ -80,7 +81,7 @@ export const PORTFOLIO_DATA = {
         company: 'Evolve Robot Lab (Nanganallur)',
         period: 'Dec 2025 – Jan 2026',
         certificatePreview: {
-          image: '/certificates/evolve-genai-internship.png',
+          image: assetUrl('/certificates/evolve-genai-internship.png'),
           caption: 'Evolve Robot Lab — Certificate of Internship (Gen AI)',
           meta: 'ISSUE NO: RIL260110',
           orientation: 'portrait',
@@ -305,7 +306,7 @@ export const PORTFOLIO_DATA = {
       verifyUrl: 'https://coursera.org/verify/professional-cert/U0G2DJK5N2N9',
       verifyLabel: 'VERIFY CERTIFICATE',
       certificatePreview: {
-        image: '/certificates/meta-frontend-certificate.png',
+        image: assetUrl('/certificates/meta-frontend-certificate.png'),
         caption: 'Meta Front-End Developer Professional Certificate',
         meta: 'APR 14, 2026 • ID: U0G2DJK5N2N9',
         orientation: 'landscape',
@@ -332,7 +333,7 @@ export const PORTFOLIO_DATA = {
       verifyUrl: 'https://gssoc.girlscript.org/profile/f3c1d416-2141-4b6f-aa17-f64dc60a6671',
       verifyLabel: 'VIEW VERIFICATION',
       certificatePreview: {
-        image: '/certificates/gssoc-2026-certificate.png',
+        image: assetUrl('/certificates/gssoc-2026-certificate.png'),
         caption: 'GirlScript Summer of Code 2026 — Certificate of Participation',
         meta: 'GLOBAL RANK #117 • TOP 1%',
         orientation: 'landscape',
@@ -348,7 +349,7 @@ export const PORTFOLIO_DATA = {
         company: 'Evolve Robot Lab (Nanganallur)',
         period: 'DEC 2025 – JAN 2026',
         certificatePreview: {
-          image: '/certificates/evolve-genai-internship.png',
+          image: assetUrl('/certificates/evolve-genai-internship.png'),
           caption: 'Evolve Robot Lab — Certificate of Internship (Gen AI)',
           meta: 'ISSUE NO: RIL260110 • AWARDED 05/01/2026',
           orientation: 'portrait',
@@ -370,7 +371,7 @@ export const PORTFOLIO_DATA = {
           'Ranked #117 globally (Top 1%) with 43 merged pull requests across 11 open-source projects and earned the Champion Badge (26,000 points).',
         url: 'https://www.linkedin.com/posts/subhashb21022_gssoc2026-opensource-girlscriptsummerofcode-ugcPost-7495877638536724480-fHUO/?utm_source=share&utm_medium=member_desktop&rcm=ACoAAE3Bgn8BdCcQjOKkW7d19UEtRQkxCNo5pB4',
         certificatePreview: {
-          image: '/certificates/gssoc-2026-certificate.png',
+          image: assetUrl('/certificates/gssoc-2026-certificate.png'),
           caption: 'GirlScript Summer of Code 2026 — Certificate of Participation',
           meta: '43 PRS • 11 PROJECTS',
           orientation: 'landscape',
@@ -385,7 +386,7 @@ export const PORTFOLIO_DATA = {
           'Built machine learning tabular feature engineering and modeling workflows in a competitive Kaggle challenge.',
         url: 'https://www.linkedin.com/posts/subhashb21022_kaggle-machinelearning-datascience-ugcPost-7492986323616772097-53B7/?utm_source=share&utm_medium=member_desktop&rcm=ACoAAE3Bgn8BdCcQjOKkW7d19UEtRQkxCNo5pB4',
         certificatePreview: {
-          image: '/certificates/kaggle-wellbore-951.png',
+          image: assetUrl('/certificates/kaggle-wellbore-951.png'),
           caption: 'ROGII — Wellbore Geology Prediction (Rank #951)',
           meta: 'SCORE 9.398 • ▲ 459 POSITIONS',
           badgeLabel: 'LEADERBOARD PROOF',
@@ -404,7 +405,7 @@ export const PORTFOLIO_DATA = {
           'Awarded First Place in Paper Presentation at the National Level Technical Symposium.',
         url: 'https://www.linkedin.com/posts/subhashb21022_delighted-to-share-that-i-secured-first-ugcPost-7493646602415263745-qvdw/?utm_source=share&utm_medium=member_desktop&rcm=ACoAAE3Bgn8BdCcQjOKkW7d19UEtRQkxCNo5pB4',
         certificatePreview: {
-          image: '/certificates/licet-national-symposium.png',
+          image: assetUrl('/certificates/licet-national-symposium.png'),
           caption: "LICET SLICE '26 — Certificate of Merit (First Place)",
           meta: '8 AUG 2026 • LUNAR SUBSURFACE ICE',
           orientation: 'landscape',
@@ -419,7 +420,7 @@ export const PORTFOLIO_DATA = {
           'Implemented Stokes-parameter, CPR, and DoP lunar subsurface water-ice detection on 759 × 355,768 px Chandrayaan-2 DFSAR imagery.',
         url: 'https://www.linkedin.com/posts/subhashb21022_isro-bharatiyaantarikshhackathon2026-hack2skill-ugcPost-7497574123699625984-LtZ1/?utm_source=share&utm_medium=member_desktop&rcm=ACoAAE3Bgn8BdCcQjOKkW7d19UEtRQkxCNo5pB4',
         certificatePreview: {
-          image: '/certificates/isro-antariksh-hackathon-2026.png',
+          image: assetUrl('/certificates/isro-antariksh-hackathon-2026.png'),
           caption: 'ISRO Bharatiya Antariksh Hackathon 2026 — Certificate',
           meta: 'ID: 2026H2S06BAH-P23194',
           orientation: 'landscape',

@@ -4,25 +4,26 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowUpRight, Briefcase, FileText, GraduationCap } from 'lucide-react';
 import SectionBackdrop from './SectionBackdrop';
 import CertificateHoverTrigger from './CertificateHoverTrigger';
+import { assetUrl } from '../utils/assetUrl';
 import './AboutSection.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const RECOGNITION_PREVIEWS = {
   'Meta Front-End': {
-    image: '/certificates/meta-frontend-certificate.png',
+    image: assetUrl('/certificates/meta-frontend-certificate.png'),
     caption: 'Meta Front-End Developer Professional Certificate',
     meta: 'APR 14, 2026 • ID: U0G2DJK5N2N9',
     orientation: 'landscape',
   },
   'National Symposium': {
-    image: '/certificates/licet-national-symposium.png',
+    image: assetUrl('/certificates/licet-national-symposium.png'),
     caption: "LICET SLICE '26 — Certificate of Merit (First Place)",
     meta: '8 AUG 2026 • LUNAR SUBSURFACE ICE',
     orientation: 'landscape',
   },
   'Wellbore Geology': {
-    image: '/certificates/kaggle-wellbore-951.png',
+    image: assetUrl('/certificates/kaggle-wellbore-951.png'),
     caption: 'ROGII — Wellbore Geology Prediction (Rank #951)',
     meta: 'SCORE 9.398 • ▲ 459 POSITIONS',
     badgeLabel: 'LEADERBOARD PROOF',
@@ -281,7 +282,7 @@ export default function AboutSection({ about, socials, onNavigate }) {
               </a>
             ))}
             <a
-              href="/SUBHASH_B_Resume.pdf"
+              href={assetUrl('/SUBHASH_B_Resume.pdf')}
               target="_blank"
               rel="noreferrer"
               className="about__link-pill about__link-pill--resume"

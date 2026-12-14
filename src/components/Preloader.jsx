@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
+import { assetUrl } from '../utils/assetUrl';
 import './Preloader.css';
 
 export default function Preloader({ onComplete }) {
@@ -141,7 +142,7 @@ export default function Preloader({ onComplete }) {
         <div className="preloader__scan-box">
           <img
             ref={logoImgRef}
-            src="/logo-s.png"
+            src={assetUrl('/logo-s.png')}
             alt="S logo"
             className="preloader__s-img"
             decoding="sync"
