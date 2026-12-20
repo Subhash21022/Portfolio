@@ -6,8 +6,8 @@
   width: 14px;
   height: 14px;
   border-radius: 999px;
-  border: 1.5px solid var(--lime);
-  background: rgba(210, 255, 0, 0.15);
+  border: 1.5px solid var(--lime-text);
+  background: var(--lime-dim);
   pointer-events: none;
   display: flex;
   align-items: center;
@@ -15,6 +15,12 @@
   transition: width 0.28s var(--ease-expo), height 0.28s var(--ease-expo),
     background 0.25s ease, border-color 0.25s ease;
   mix-blend-mode: difference;
+}
+
+[data-theme='light'] .kinetic-cursor {
+  mix-blend-mode: normal;
+  border-color: var(--ink-dark);
+  background: rgba(210, 255, 0, 0.28);
 }
 
 .kinetic-cursor.is-active {

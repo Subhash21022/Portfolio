@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
-import { Menu, X } from 'lucide-react';
+import { Menu, Moon, Sun, X } from 'lucide-react';
 import './Navbar.css';
 
 const NAV_LINKS = [
@@ -18,6 +18,8 @@ export default function Navbar({
   activeSection,
   isReady,
   onNavigate,
+  theme = 'dark',
+  onToggleTheme,
 }) {
   const headerRef = useRef(null);
   const [scrolled, setScrolled] = useState(false);
@@ -76,28 +78,45 @@ export default function Navbar({
           <span className="navbar__status">{availability}</span>
         </button>
 
-        <nav className="navbar__links" aria-label="Primary navigation">
-          {NAV_LINKS.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              className={`navbar__link navbar__stagger ${activeSection === item.id ? 'is-active' : ''}`}
-              onClick={(e) => handleLinkClick(e, item.id, item.label)}
-            >
-              <span>{item.label}</span>
-            </button>
-          ))}
-        </nav>
+        <div className="navbar__controls">
+          <nav className="navbar__links" aria-label="Primary navigation">
+            {NAV_LINKS.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                className={`navbar__link navbar__stagger ${activeSection === item.id ? 'is-active' : ''}`}
+                onClick={(e) => handleLinkClick(e, item.id, item.label)}
+              >
+                <span>{item.label}</span>
+              </button>
+            ))}
+          </nav>
 
-        <button
-          type="button"
-          className="navbar__toggle"
-          onClick={() => setMenuOpen((prev) => !prev)}
-          aria-expanded={menuOpen}
-          aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-        >
-          {menuOpen ? <X size={20} /> : <Menu size={20} />}
-        </button>
+          <button
+            type="button"
+            className="navbar__theme-btn navbar__stagger"
+            onClick={(e) => onToggleTheme?.(e)}
+            aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
+            aria-pressed={theme === 'light'}
+            data-cursor="THEME"
+            title={theme === 'light' ? 'Dark mode' : 'Light mode'}
+          >
+            <span key={theme} className="navbar__theme-icon" aria-hidden="true">
+              {theme === 'light' ? <Moon size={16} /> : <Sun size={16} />}
+            </span>
+            <span className="navbar__theme-label">{theme === 'light' ? 'DARK' : 'LIGHT'}</span>
+          </button>
+
+          <button
+            type="button"
+            className="navbar__toggle"
+            onClick={() => setMenuOpen((prev) => !prev)}
+            aria-expanded={menuOpen}
+            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          >
+            {menuOpen ? <X size={20} /> : <Menu size={20} />}
+          </button>
+        </div>
       </div>
 
       {menuOpen && (

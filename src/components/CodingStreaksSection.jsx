@@ -31,7 +31,8 @@ function computeMaxStreak(days, key) {
   return max;
 }
 
-export default function CodingStreaksSection({ streaks }) {
+export default function CodingStreaksSection({ streaks, theme = 'dark' }) {
+  const isLight = theme === 'light';
   const sectionRef = useRef(null);
   const [hoveredCell, setHoveredCell] = useState(null);
   const [liveDays, setLiveDays] = useState(() => generateHeatmapData());
@@ -268,12 +269,28 @@ export default function CodingStreaksSection({ streaks }) {
         <div className="streaks__platforms">
           {platformsWithLive.map((platform) => {
             const activeHover = hoveredCell?.key === platform.key ? hoveredCell : null;
+            const LIGHT_ACCENTS = {
+              leetcode: '#4d6800',
+              atcoder: '#0369a1',
+              github: '#15803d',
+            };
+            const LIGHT_BAR_COLORS = {
+              '#86efac': '#16a34a',
+              '#d2ff00': '#5a7800',
+              '#fb923c': '#c2410c',
+              '#38bdf8': '#0369a1',
+              '#a78bfa': '#6d28d9',
+              '#4ade80': '#15803d',
+            };
+            const effectiveAccent = isLight
+              ? LIGHT_ACCENTS[platform.key] || platform.accentColor
+              : platform.accentColor;
 
             return (
               <article
                 key={platform.key}
                 className="streaks__platform-card"
-                style={{ '--card-accent': platform.accentColor }}
+                style={{ '--card-accent': effectiveAccent }}
                 onMouseMove={handleCardSpotlight}
               >
                 <div className="streaks__platform-top">
@@ -325,7 +342,12 @@ export default function CodingStreaksSection({ streaks }) {
                         <div className="streaks__bar-track">
                           <div
                             className="streaks__bar-fill"
-                            style={{ width: `${pct}%`, background: row.color }}
+                            style={{
+                              width: `${pct}%`,
+                              background: isLight
+                                ? LIGHT_BAR_COLORS[row.color] || row.color
+                                : row.color,
+                            }}
                           />
                         </div>
                       </div>
@@ -338,21 +360,21 @@ export default function CodingStreaksSection({ streaks }) {
                   <RatingGraph
                     title={`RATING GRAPH (${lcHistory.length} CONTESTS)`}
                     points={lcHistory}
-                    accentColor={platform.accentColor}
+                    accentColor={effectiveAccent}
                   />
                 )}
                 {platform.key === 'atcoder' && (
                   <RatingGraph
                     title={`RATING GRAPH (${acHistory.length} CONTESTS)`}
                     points={acHistory}
-                    accentColor={platform.accentColor}
+                    accentColor={effectiveAccent}
                   />
                 )}
                 {platform.key === 'github' && (
                   <RatingGraph
                     title="20-WEEK COMMIT TREND"
                     points={ghWeeklyPoints}
-                    accentColor={platform.accentColor}
+                    accentColor={effectiveAccent}
                     unitLabel="Weekly Commits"
                   />
                 )}
@@ -383,7 +405,7 @@ export default function CodingStreaksSection({ streaks }) {
                               className="streaks__card-cell"
                               style={
                                 opacity > 0
-                                  ? { backgroundColor: platform.accentColor, opacity }
+                                  ? { backgroundColor: effectiveAccent, opacity }
                                   : undefined
                               }
                               onMouseEnter={() =>
@@ -410,7 +432,7 @@ export default function CodingStreaksSection({ streaks }) {
                         style={
                           lvl > 0
                             ? {
-                                backgroundColor: platform.accentColor,
+                                backgroundColor: effectiveAccent,
                                 opacity: getIntensityOpacity(lvl),
                               }
                             : undefined

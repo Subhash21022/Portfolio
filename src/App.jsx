@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -40,6 +41,66 @@ export default function App() {
   const [preloaderDone, setPreloaderDone] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
   const [transitionReq, setTransitionReq] = useState(null);
+  const [theme, setTheme] = useState(() => {
+    try {
+      return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+    } catch {
+      return 'dark';
+    }
+  });
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try {
+      localStorage.setItem('portfolio-theme', theme);
+    } catch {
+      // Ignore storage errors in restricted browsing modes
+    }
+  }, [theme]);
+
+  const handleToggleTheme = useCallback((e) => {
+    const nextTheme = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let x = window.innerWidth - 48;
+    let y = 28;
+    const targetEl = e?.currentTarget;
+    if (targetEl?.getBoundingClientRect) {
+      const rect = targetEl.getBoundingClientRect();
+      x = Math.round(rect.left + rect.width / 2);
+      y = Math.round(rect.top + rect.height / 2);
+    }
+
+    const endRadius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y)
+    );
+
+    const root = document.documentElement;
+    root.style.setProperty('--theme-x', `${x}px`);
+    root.style.setProperty('--theme-y', `${y}px`);
+    root.style.setProperty('--theme-r', `${Math.ceil(endRadius)}px`);
+
+    if (!reducedMotion && typeof document.startViewTransition === 'function') {
+      document.startViewTransition(() => {
+        flushSync(() => {
+          root.dataset.theme = nextTheme;
+          setTheme(nextTheme);
+        });
+      });
+      return;
+    }
+
+    if (!reducedMotion) {
+      root.classList.add('theme-transitioning');
+      window.setTimeout(() => {
+        root.classList.remove('theme-transitioning');
+      }, 480);
+    }
+
+    root.dataset.theme = nextTheme;
+    setTheme(nextTheme);
+  }, []);
 
   const commitActiveSection = useCallback((nextId) => {
     if (nextId !== activeSectionRef.current) {
@@ -222,6 +283,8 @@ export default function App() {
         activeSection={activeSection}
         isReady={preloaderDone}
         onNavigate={handleNavbarNavigate}
+        theme={theme}
+        onToggleTheme={handleToggleTheme}
       />
 
       <main>
@@ -229,13 +292,14 @@ export default function App() {
           profile={PORTFOLIO_DATA.profile}
           isReady={preloaderDone}
           onNavigate={scrollToSection}
+          theme={theme}
         />
         <AboutSection
           about={PORTFOLIO_DATA.about}
           socials={PORTFOLIO_DATA.socials}
           onNavigate={scrollToSection}
         />
-        <CodingStreaksSection streaks={PORTFOLIO_DATA.codingStreaks} />
+        <CodingStreaksSection streaks={PORTFOLIO_DATA.codingStreaks} theme={theme} />
         <ProjectsSection projects={PORTFOLIO_DATA.projects} />
         <CertificationsSection certifications={PORTFOLIO_DATA.certifications} />
         <ExperienceSection data={PORTFOLIO_DATA.experienceAndAchievements} />

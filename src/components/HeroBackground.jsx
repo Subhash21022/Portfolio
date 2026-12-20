@@ -2,10 +2,16 @@ import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import './HeroBackground.css';
 
-export default function HeroBackground({ pointerRef }) {
+export default function HeroBackground({ pointerRef, theme = 'dark' }) {
   const canvasRef = useRef(null);
   const contoursRef = useRef(null);
   const radarRef = useRef(null);
+  const themeRef = useRef(theme);
+  const isLight = theme === 'light';
+
+  useEffect(() => {
+    themeRef.current = theme;
+  }, [theme]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -69,6 +75,11 @@ export default function HeroBackground({ pointerRef }) {
       const maxDist = Math.min(width * 0.16, 190);
       const maxDistSq = maxDist * maxDist;
 
+      const lightMode = themeRef.current === 'light';
+      const accentRgb = lightMode ? '79, 108, 0' : '210, 255, 0';
+      const baseRgb = lightMode ? '17, 17, 18' : '244, 244, 237';
+      const dotBaseAlpha = lightMode ? 0.2 : 0.22;
+
       for (let i = 0; i < nodes.length; i += 1) {
         const a = nodes[i];
         const dxM = a.px - mx;
@@ -77,11 +88,11 @@ export default function HeroBackground({ pointerRef }) {
 
         if (daMouseSq < pointerDistSq) {
           const daMouse = Math.sqrt(daMouseSq);
-          const alpha = (1 - daMouse / 180) * 0.28;
+          const alpha = (1 - daMouse / 180) * (lightMode ? 0.34 : 0.28);
           ctx.beginPath();
           ctx.moveTo(a.px, a.py);
           ctx.lineTo(mx, my);
-          ctx.strokeStyle = `rgba(210, 255, 0, ${alpha.toFixed(3)})`;
+          ctx.strokeStyle = `rgba(${accentRgb}, ${alpha.toFixed(3)})`;
           ctx.lineWidth = 0.8;
           ctx.stroke();
         }
@@ -97,13 +108,13 @@ export default function HeroBackground({ pointerRef }) {
             const nearCursor =
               daMouseSq < nearCursorDistSq || dxBM * dxBM + dyBM * dyBM < nearCursorDistSq;
             const dist = Math.sqrt(distSq);
-            const alpha = (1 - dist / maxDist) * (nearCursor ? 0.22 : 0.08);
+            const alpha = (1 - dist / maxDist) * (nearCursor ? 0.26 : 0.085);
             ctx.beginPath();
             ctx.moveTo(a.px, a.py);
             ctx.lineTo(b.px, b.py);
             ctx.strokeStyle = nearCursor
-              ? `rgba(210, 255, 0, ${alpha.toFixed(3)})`
-              : `rgba(244, 244, 237, ${alpha.toFixed(3)})`;
+              ? `rgba(${accentRgb}, ${alpha.toFixed(3)})`
+              : `rgba(${baseRgb}, ${alpha.toFixed(3)})`;
             ctx.lineWidth = 0.7;
             ctx.stroke();
           }
@@ -112,7 +123,9 @@ export default function HeroBackground({ pointerRef }) {
         const highlight = daMouseSq < pointerDistSq;
         ctx.beginPath();
         ctx.arc(a.px, a.py, highlight ? a.r + 0.8 : a.r, 0, Math.PI * 2);
-        ctx.fillStyle = highlight ? 'rgba(210, 255, 0, 0.7)' : 'rgba(244, 244, 237, 0.22)';
+        ctx.fillStyle = highlight
+          ? `rgba(${accentRgb}, 0.78)`
+          : `rgba(${baseRgb}, ${dotBaseAlpha})`;
         ctx.fill();
       }
 
@@ -199,34 +212,34 @@ export default function HeroBackground({ pointerRef }) {
       >
         <path
           d="M 780 -40 C 890 120, 740 280, 910 380 C 1070 470, 1280 390, 1480 510"
-          stroke="rgba(244, 244, 237, 0.06)"
+          stroke={isLight ? 'rgba(17, 17, 18, 0.08)' : 'rgba(244, 244, 237, 0.06)'}
           strokeWidth="1.2"
         />
         <path
           d="M 850 -40 C 960 110, 820 265, 975 355 C 1125 440, 1310 365, 1480 465"
-          stroke="rgba(210, 255, 0, 0.14)"
+          stroke={isLight ? 'rgba(79, 108, 0, 0.24)' : 'rgba(210, 255, 0, 0.14)'}
           strokeWidth="1.3"
         />
         <path
           d="M 920 -40 C 1030 100, 900 245, 1040 325 C 1175 405, 1340 340, 1480 420"
-          stroke="rgba(244, 244, 237, 0.065)"
+          stroke={isLight ? 'rgba(17, 17, 18, 0.085)' : 'rgba(244, 244, 237, 0.065)'}
           strokeWidth="1.1"
         />
         <path
           d="M 1000 -30 C 1095 85, 985 215, 1110 285 C 1225 350, 1370 305, 1480 370"
-          stroke="rgba(244, 244, 237, 0.05)"
+          stroke={isLight ? 'rgba(17, 17, 18, 0.065)' : 'rgba(244, 244, 237, 0.05)'}
           strokeWidth="1"
         />
         {/* Lower left subtle counterbalance wave */}
         <path
           d="M -60 660 C 120 600, 220 710, 410 660 C 560 620, 640 730, 790 880"
-          stroke="rgba(210, 255, 0, 0.09)"
+          stroke={isLight ? 'rgba(79, 108, 0, 0.16)' : 'rgba(210, 255, 0, 0.09)'}
           strokeWidth="1.1"
           strokeDasharray="6 8"
         />
         <path
           d="M -60 720 C 140 660, 250 765, 430 720 C 560 690, 620 780, 730 890"
-          stroke="rgba(244, 244, 237, 0.045)"
+          stroke={isLight ? 'rgba(17, 17, 18, 0.06)' : 'rgba(244, 244, 237, 0.045)'}
           strokeWidth="1"
         />
       </svg>
@@ -238,7 +251,7 @@ export default function HeroBackground({ pointerRef }) {
             cx="220"
             cy="220"
             r="196"
-            stroke="rgba(244, 244, 237, 0.07)"
+            stroke={isLight ? 'rgba(17, 17, 18, 0.09)' : 'rgba(244, 244, 237, 0.07)'}
             strokeWidth="1"
             strokeDasharray="8 12"
           />
@@ -246,7 +259,7 @@ export default function HeroBackground({ pointerRef }) {
             cx="220"
             cy="220"
             r="148"
-            stroke="rgba(210, 255, 0, 0.14)"
+            stroke={isLight ? 'rgba(79, 108, 0, 0.24)' : 'rgba(210, 255, 0, 0.14)'}
             strokeWidth="1"
             strokeDasharray="44 18 10 18"
           />
@@ -254,16 +267,16 @@ export default function HeroBackground({ pointerRef }) {
             cx="220"
             cy="220"
             r="96"
-            stroke="rgba(244, 244, 237, 0.06)"
+            stroke={isLight ? 'rgba(17, 17, 18, 0.08)' : 'rgba(244, 244, 237, 0.06)'}
             strokeWidth="1"
           />
-          <circle cx="220" cy="24" r="3" fill="#d2ff00" opacity="0.65" />
-          <circle cx="220" cy="416" r="2.5" fill="#f4f4ed" opacity="0.35" />
+          <circle cx="220" cy="24" r="3" fill={isLight ? '#4f6c00' : '#d2ff00'} opacity="0.65" />
+          <circle cx="220" cy="416" r="2.5" fill={isLight ? '#111112' : '#f4f4ed'} opacity="0.35" />
         </g>
-        <line x1="220" y1="8" x2="220" y2="36" stroke="rgba(210, 255, 0, 0.25)" strokeWidth="1" />
-        <line x1="220" y1="404" x2="220" y2="432" stroke="rgba(210, 255, 0, 0.25)" strokeWidth="1" />
-        <line x1="8" y1="220" x2="36" y2="220" stroke="rgba(244, 244, 237, 0.15)" strokeWidth="1" />
-        <line x1="404" y1="220" x2="432" y2="220" stroke="rgba(244, 244, 237, 0.15)" strokeWidth="1" />
+        <line x1="220" y1="8" x2="220" y2="36" stroke={isLight ? 'rgba(79, 108, 0, 0.35)' : 'rgba(210, 255, 0, 0.25)'} strokeWidth="1" />
+        <line x1="220" y1="404" x2="220" y2="432" stroke={isLight ? 'rgba(79, 108, 0, 0.35)' : 'rgba(210, 255, 0, 0.25)'} strokeWidth="1" />
+        <line x1="8" y1="220" x2="36" y2="220" stroke={isLight ? 'rgba(17, 17, 18, 0.2)' : 'rgba(244, 244, 237, 0.15)'} strokeWidth="1" />
+        <line x1="404" y1="220" x2="432" y2="220" stroke={isLight ? 'rgba(17, 17, 18, 0.2)' : 'rgba(244, 244, 237, 0.15)'} strokeWidth="1" />
       </svg>
     </div>
   );

@@ -48,22 +48,19 @@ export default function AboutSection({ about, socials, onNavigate }) {
 
     const ctx = gsap.context(() => {
       if (!isCoarse && !reducedMotion) {
-        // Subtle scroll-scrubbed headline word illumination on fine pointers
-        gsap.fromTo(
-          '.about__word',
-          { opacity: 0.22 },
-          {
-            opacity: 1,
-            stagger: 0.06,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: '.about__headline',
-              start: 'top 84%',
-              end: 'bottom 52%',
-              scrub: 0.5,
-            },
-          }
-        );
+        gsap.from('.about__word', {
+          y: 14,
+          opacity: 0,
+          duration: 0.45,
+          stagger: 0.025,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: '.about__headline',
+            start: 'top 90%',
+            once: true,
+          },
+        });
       } else {
         gsap.set('.about__word', { opacity: 1 });
       }

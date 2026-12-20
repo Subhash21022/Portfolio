@@ -7,7 +7,7 @@ import './Hero.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
-export default function Hero({ profile, isReady, onNavigate }) {
+export default function Hero({ profile, isReady, onNavigate, theme = 'dark' }) {
   const heroRef = useRef(null);
   const gridRef = useRef(null);
   const glowRef = useRef(null);
@@ -42,8 +42,8 @@ export default function Hero({ profile, isReady, onNavigate }) {
       // Keep hero parallax lightweight on fine pointers only
       if (!isCoarse && !reducedMotion) {
         gsap.to('.hero__name-wrap', {
-          yPercent: 12,
-          opacity: 0.45,
+          yPercent: 10,
+          opacity: 0.85,
           ease: 'none',
           scrollTrigger: {
             trigger: heroRef.current,
@@ -113,7 +113,7 @@ export default function Hero({ profile, isReady, onNavigate }) {
     >
       <div ref={gridRef} className="hero__grid" aria-hidden="true" />
       <div ref={glowRef} className="hero__glow" aria-hidden="true" />
-      <HeroBackground pointerRef={pointerRef} />
+      <HeroBackground pointerRef={pointerRef} theme={theme} />
 
       <div className="container hero__content">
         <div className="hero__meta hero__fade">

@@ -50,8 +50,8 @@
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(to right, rgba(244, 244, 237, 0.028) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(244, 244, 237, 0.028) 1px, transparent 1px);
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
   background-size: 64px 64px;
   mask-image: linear-gradient(to bottom, transparent, black 20%, black 80%, transparent);
 }
@@ -86,14 +86,32 @@
   );
 }
 
+[data-theme='light'] .sec-bg__glow--lime-left {
+  background: radial-gradient(
+    circle,
+    rgba(163, 210, 0, 0.2) 0%,
+    rgba(163, 210, 0, 0.06) 40%,
+    transparent 70%
+  );
+}
+
+[data-theme='light'] .sec-bg__glow--cyan-right {
+  background: radial-gradient(
+    circle,
+    rgba(14, 165, 233, 0.14) 0%,
+    rgba(14, 165, 233, 0.04) 40%,
+    transparent 70%
+  );
+}
+
 /* Projects (Olive diagonal motorsport hatch) */
 .sec-bg__diag-hatch {
   position: absolute;
   inset: 0;
   background-image: repeating-linear-gradient(
     -35deg,
-    rgba(244, 244, 237, 0.022) 0px,
-    rgba(244, 244, 237, 0.022) 1px,
+    var(--grid-line) 0px,
+    var(--grid-line) 1px,
     transparent 1px,
     transparent 26px
   );
@@ -107,6 +125,18 @@
   width: 560px;
   height: 560px;
   background: radial-gradient(circle, rgba(210, 255, 0, 0.11) 0%, transparent 70%);
+}
+
+[data-theme='light'] .sec-bg__glow--contact {
+  background: radial-gradient(circle, rgba(163, 210, 0, 0.22) 0%, transparent 70%);
+}
+
+[data-theme='light'] .sec-bg--streaks .sec-bg__svg,
+[data-theme='light'] .sec-bg--projects .sec-bg__svg,
+[data-theme='light'] .sec-bg--experience .sec-bg__svg,
+[data-theme='light'] .sec-bg--contact .sec-bg__svg {
+  filter: invert(0.88) hue-rotate(180deg);
+  opacity: 0.72;
 }
 
 @media (max-width: 768px) {

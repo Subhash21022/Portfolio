@@ -111,7 +111,7 @@ export default function RatingGraph({
               y1={y}
               x2={chart.width}
               y2={y}
-              stroke="rgba(244, 244, 237, 0.08)"
+              stroke="var(--graph-grid)"
               strokeDasharray="3 4"
               strokeWidth="1"
             />
@@ -136,7 +136,7 @@ export default function RatingGraph({
           y1={chart.padTop}
           x2={activePoint.x}
           y2={chart.height - chart.padBottom}
-          stroke="rgba(244, 244, 237, 0.25)"
+          stroke="var(--graph-guide)"
           strokeDasharray="2 3"
           strokeWidth="1"
         />
@@ -146,7 +146,7 @@ export default function RatingGraph({
           cx={chart.peakPoint.x}
           cy={chart.peakPoint.y}
           r="3"
-          fill="#111112"
+          fill="var(--surface-inset)"
           stroke={accentColor}
           strokeWidth="1.5"
         />
@@ -156,7 +156,7 @@ export default function RatingGraph({
           cy={activePoint.y}
           r="4.2"
           fill={accentColor}
-          stroke="#111112"
+          stroke="var(--surface-inset)"
           strokeWidth="1.5"
         />
 

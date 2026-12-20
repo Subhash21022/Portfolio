@@ -33,8 +33,8 @@
 }
 
 .footer__back-top:hover {
-  color: var(--lime);
-  border-color: var(--lime);
+  color: var(--lime-text);
+  border-color: var(--lime-border);
 }
 
 .footer__back-top:hover svg {
@@ -55,7 +55,7 @@
 
 .footer__title-accent {
   display: inline-block;
-  color: var(--lime);
+  color: var(--lime-text);
 }
 
 .footer__actions {

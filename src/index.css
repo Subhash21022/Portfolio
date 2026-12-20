@@ -12,11 +12,33 @@
   --ink-dark-muted: #4b4f43;
 
   --lime: #d2ff00;
+  --lime-text: #d2ff00;
   --lime-dim: rgba(210, 255, 0, 0.14);
   --lime-border: rgba(210, 255, 0, 0.35);
 
   --border-dark: rgba(244, 244, 237, 0.12);
   --border-light: rgba(17, 17, 18, 0.14);
+
+  --grid-line: rgba(244, 244, 237, 0.04);
+  --surface-subtle: rgba(244, 244, 237, 0.04);
+  --surface-hover: rgba(244, 244, 237, 0.08);
+  --surface-inset: rgba(10, 11, 9, 0.72);
+  --card-hover-dark: #141513;
+  --card-grad-start: #181b14;
+  --card-grad-end: #121310;
+  --navbar-scrolled-bg: rgba(17, 17, 18, 0.82);
+  --navbar-mobile-bg: rgba(17, 17, 18, 0.96);
+  --navbar-drawer-bg: rgba(17, 17, 18, 0.97);
+  --modal-scrim: rgba(10, 10, 11, 0.86);
+  --graph-grid: rgba(244, 244, 237, 0.08);
+  --graph-guide: rgba(244, 244, 237, 0.25);
+  --scrollbar-thumb: rgba(210, 255, 0, 0.4);
+  --btn-ghost-hover-bg: rgba(244, 244, 237, 0.06);
+  --btn-ghost-hover-ink: var(--lime);
+  --btn-ghost-hover-border: var(--lime);
+  --marker-accent: var(--lime);
+  --card-shadow: none;
+  --card-shadow-hover: none;
 
   /* Layout & Spacing System */
   --container-max: 1320px;
@@ -33,6 +55,48 @@
   /* Motion */
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme='light'] {
+  --bg-dark: #f7f7f2;
+  --bg-olive: #eceee4;
+  --bg-card-dark: #ffffff;
+  --bg-light: #e7e9de;
+  --bg-card-light: #f9faf5;
+
+  --ink-light: #111112;
+  --ink-light-muted: #2c3027;
+  --ink-dark: #111112;
+  --ink-dark-muted: #2c3027;
+
+  --lime: #d2ff00;
+  --lime-text: #3f5500;
+  --lime-dim: rgba(154, 198, 0, 0.18);
+  --lime-border: rgba(79, 108, 0, 0.48);
+
+  --border-dark: rgba(17, 17, 18, 0.18);
+  --border-light: rgba(17, 17, 18, 0.18);
+
+  --grid-line: rgba(17, 17, 18, 0.055);
+  --surface-subtle: rgba(17, 17, 18, 0.04);
+  --surface-hover: rgba(17, 17, 18, 0.08);
+  --surface-inset: #f2f4ec;
+  --card-hover-dark: #fbfcf8;
+  --card-grad-start: #ffffff;
+  --card-grad-end: #f4f6ee;
+  --navbar-scrolled-bg: rgba(247, 247, 242, 0.88);
+  --navbar-mobile-bg: rgba(247, 247, 242, 0.97);
+  --navbar-drawer-bg: rgba(247, 247, 242, 0.98);
+  --modal-scrim: rgba(17, 17, 18, 0.56);
+  --graph-grid: rgba(17, 17, 18, 0.1);
+  --graph-guide: rgba(17, 17, 18, 0.32);
+  --scrollbar-thumb: rgba(69, 92, 0, 0.45);
+  --btn-ghost-hover-bg: rgba(17, 17, 18, 0.06);
+  --btn-ghost-hover-ink: var(--ink-dark);
+  --btn-ghost-hover-border: var(--ink-dark);
+  --marker-accent: #111112;
+  --card-shadow: 0 2px 10px rgba(17, 17, 18, 0.04);
+  --card-shadow-hover: 0 14px 32px rgba(17, 17, 18, 0.08);
 }
 
 *,
@@ -78,11 +142,11 @@ body {
   background: var(--bg-dark);
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(210, 255, 0, 0.4);
+  background: var(--scrollbar-thumb);
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--lime);
+  background: var(--lime-text);
 }
 
 a {
@@ -123,7 +187,7 @@ footer[id] {
   content: '';
   width: 8px;
   height: 8px;
-  background: var(--lime);
+  background: var(--marker-accent);
   transform: skewX(-18deg);
   display: inline-block;
 }
@@ -190,9 +254,9 @@ footer[id] {
 }
 
 .btn-kinetic--ghost:hover {
-  background: rgba(244, 244, 237, 0.06);
-  color: var(--lime);
-  border-color: var(--lime);
+  background: var(--btn-ghost-hover-bg);
+  color: var(--btn-ghost-hover-ink);
+  border-color: var(--btn-ghost-hover-border);
 }
 
 .btn-kinetic--dark {
@@ -207,11 +271,49 @@ footer[id] {
   border-color: #22241d;
 }
 
+/* Smooth radial View Transition wipe when switching dark / light mode */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+  animation: themeRadialWipe 0.56s var(--ease-expo) forwards;
+}
+
+@keyframes themeRadialWipe {
+  from {
+    clip-path: circle(0px at var(--theme-x, 92vw) var(--theme-y, 28px));
+  }
+  to {
+    clip-path: circle(var(--theme-r, 150vmax) at var(--theme-x, 92vw) var(--theme-y, 28px));
+  }
+}
+
+html.theme-transitioning,
+html.theme-transitioning body,
+html.theme-transitioning section,
+html.theme-transitioning footer,
+html.theme-transitioning header {
+  transition: background-color 0.42s ease, color 0.32s ease, border-color 0.32s ease;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
   }
 }

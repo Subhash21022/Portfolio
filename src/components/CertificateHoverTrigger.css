@@ -19,7 +19,7 @@
 
 .cert-hover-trigger--dark:hover .cert-hover-trigger__text,
 .cert-hover-trigger--dark:focus-visible .cert-hover-trigger__text {
-  color: var(--lime);
+  color: var(--lime-text);
 }
 
 .cert-hover-trigger__pill {
@@ -34,9 +34,9 @@
   line-height: 1.2;
   text-transform: uppercase;
   vertical-align: middle;
-  border: 1px solid rgba(210, 255, 0, 0.36);
-  background: rgba(210, 255, 0, 0.1);
-  color: var(--lime);
+  border: 1px solid var(--lime-border);
+  background: var(--lime-dim);
+  color: var(--lime-text);
   transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
 }
 

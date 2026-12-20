@@ -26,19 +26,21 @@
 }
 
 .exp-card {
-  background: var(--bg-dark);
+  background: var(--bg-card-dark);
   border: 1px solid var(--border-dark);
+  box-shadow: var(--card-shadow);
   padding: clamp(1.5rem, 3vw, 2.25rem);
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
   clip-path: var(--chamfer-md);
-  transition: transform 0.35s var(--ease-expo), border-color 0.3s ease;
+  transition: transform 0.35s var(--ease-expo), border-color 0.3s ease, box-shadow 0.35s var(--ease-expo);
 }
 
 .exp-card:hover {
   transform: translateY(-3px);
   border-color: var(--lime-border);
+  box-shadow: var(--card-shadow-hover);
 }
 
 .exp-card__top {
@@ -65,7 +67,7 @@
   padding: 0.24rem 0.62rem;
   background: var(--lime-dim);
   border: 1px solid var(--lime-border);
-  color: var(--lime);
+  color: var(--lime-text);
   font-family: var(--font-mono);
   font-size: 0.64rem;
   font-weight: 700;
@@ -115,7 +117,7 @@
   padding: 0.28rem 0.65rem;
   border: 1px solid var(--border-dark);
   color: var(--ink-light-muted);
-  background: rgba(244, 244, 237, 0.03);
+  background: var(--surface-subtle);
 }
 
 .exp__ach-grid {
@@ -125,19 +127,21 @@
 }
 
 .ach-card {
-  background: var(--bg-dark);
+  background: var(--bg-card-dark);
   border: 1px solid var(--border-dark);
+  box-shadow: var(--card-shadow);
   padding: clamp(1.35rem, 2.5vw, 1.85rem);
   display: flex;
   flex-direction: column;
   gap: 0.65rem;
   clip-path: var(--chamfer-sm);
-  transition: transform 0.35s var(--ease-expo), border-color 0.3s ease;
+  transition: transform 0.35s var(--ease-expo), border-color 0.3s ease, box-shadow 0.35s var(--ease-expo);
 }
 
 .ach-card:hover {
   transform: translateY(-3px);
-  border-color: rgba(210, 255, 0, 0.45);
+  border-color: var(--lime-border);
+  box-shadow: var(--card-shadow-hover);
 }
 
 .ach-card__top {
@@ -155,7 +159,7 @@
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.12em;
-  color: var(--lime);
+  color: var(--lime-text);
   text-transform: uppercase;
 }
 
@@ -176,8 +180,8 @@
 }
 
 .ach-card__link:hover {
-  border-color: var(--lime);
-  color: var(--lime);
+  border-color: var(--lime-border);
+  color: var(--lime-text);
 }
 
 .ach-card__link:hover svg {

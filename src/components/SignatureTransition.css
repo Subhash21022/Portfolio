@@ -3,8 +3,8 @@
   inset: 0;
   z-index: 800;
   background: var(--bg-dark);
-  border-top: 2px solid var(--lime);
-  border-bottom: 2px solid var(--lime);
+  border-top: 2px solid var(--lime-border);
+  border-bottom: 2px solid var(--lime-border);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -51,6 +51,14 @@
   text-shadow: 0 0 28px rgba(210, 255, 0, 0.22);
   white-space: nowrap;
   will-change: clip-path;
+}
+
+[data-theme='light'] .sig-transition__name {
+  text-shadow: none;
+}
+
+.sig-transition__swash path {
+  stroke: var(--lime-text);
 }
 
 .sig-transition__swash {
