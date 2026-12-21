@@ -62,19 +62,11 @@ export const PORTFOLIO_DATA = {
         detail: 'Dec 2025 – Jan 2026 • LLMs & Automation',
         targetId: 'experience',
       },
-      {
-        label: 'GSSOC 2026',
-        value: 'Global Rank #117 • Top 1%',
-        detail: '43 Merged PRs • 11 Projects',
-        url: 'https://github.com/Subhash21022',
-      },
-      {
-        label: 'COMPETITIVE CODING',
-        value: '281+ LeetCode & 80 Repos',
-        detail: '217 Max Streak • 691 GH Contribs',
-        targetId: 'streaks',
-      },
     ],
+    focus: {
+      label: 'ENGINEERING FOCUS',
+      text: 'Focused on building scalable full-stack web systems, stateful AI agent workflows, and applied machine learning pipelines—combining clean React and Node.js architecture with 3D modeling, GSAP motion design, and data-driven research across Kaggle benchmarks, lunar polarimetry, and urban transit analytics.',
+    },
     experience: [
       {
         role: 'Generative AI Intern',
@@ -96,7 +88,7 @@ export const PORTFOLIO_DATA = {
       degree: 'B.Tech in Artificial Intelligence & Machine Learning',
       institution: "St. Joseph's College of Engineering",
       location: 'Chennai, India',
-      meta: '3rd Year • CGPA: 8.06',
+      meta: '3rd Year',
       expectedGraduation: 'Expected Graduation: May 2028',
       recognitions: [
         'Meta Front-End Development Certification',

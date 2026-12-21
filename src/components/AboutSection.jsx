@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowUpRight, Briefcase, FileText, GraduationCap } from 'lucide-react';
+import { ArrowUpRight, Briefcase, GraduationCap } from 'lucide-react';
 import SectionBackdrop from './SectionBackdrop';
 import CertificateHoverTrigger from './CertificateHoverTrigger';
 import { assetUrl } from '../utils/assetUrl';
@@ -39,7 +39,7 @@ function getRecognitionPreview(label) {
   return key ? RECOGNITION_PREVIEWS[key] : null;
 }
 
-export default function AboutSection({ about, socials, onNavigate }) {
+export default function AboutSection({ about, onNavigate }) {
   const sectionRef = useRef(null);
 
   useEffect(() => {
@@ -98,9 +98,6 @@ export default function AboutSection({ about, socials, onNavigate }) {
   }, []);
 
   const words = about.headline.split(' ');
-  const profileLinks = (socials || []).filter((s) =>
-    ['GITHUB', 'LINKEDIN', 'LEETCODE', 'ATCODER', 'KAGGLE'].includes(s.label)
-  );
 
   const renderAchievementCard = (stat) => {
     const inner = (
@@ -174,6 +171,13 @@ export default function AboutSection({ about, socials, onNavigate }) {
             <div className="about__stats about__stagger">
               {about.quickStats.map(renderAchievementCard)}
             </div>
+
+            {about.focus && (
+              <div className="about__focus about__stagger">
+                <span className="about__focus-label">{about.focus.label}</span>
+                <p className="about__focus-text">{about.focus.text}</p>
+              </div>
+            )}
           </div>
 
           <div className="about__skills">
@@ -260,34 +264,6 @@ export default function AboutSection({ about, socials, onNavigate }) {
               </ul>
             </article>
           ))}
-        </div>
-
-        {/* Professional Links Strip */}
-        <div className="about__links-bar about__bottom-reveal">
-          <span className="about__links-label">PROFILES &amp; CREDENTIALS</span>
-          <div className="about__links-list">
-            {profileLinks.map((link) => (
-              <a
-                key={link.label}
-                href={link.url}
-                target="_blank"
-                rel="noreferrer"
-                className="about__link-pill"
-                data-cursor="OPEN"
-              >
-                {link.label} <ArrowUpRight size={13} />
-              </a>
-            ))}
-            <a
-              href={assetUrl('/SUBHASH_B_Resume.pdf')}
-              target="_blank"
-              rel="noreferrer"
-              className="about__link-pill about__link-pill--resume"
-              data-cursor="RESUME"
-            >
-              <FileText size={13} /> RESUME
-            </a>
-          </div>
         </div>
       </div>
     </section>

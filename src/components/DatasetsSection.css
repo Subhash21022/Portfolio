@@ -84,25 +84,6 @@
   transform: translate(2px, -2px);
 }
 
-.datasets__profile-stats {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.08em;
-  color: var(--ink-light-muted);
-}
-
-.datasets__profile-stats strong {
-  color: var(--ink-light);
-}
-
-.datasets__dot {
-  opacity: 0.45;
-}
-
 /* 2-Column Flagship Datasets Grid (UEFA + CMRL) */
 .datasets__grid {
   display: grid;
