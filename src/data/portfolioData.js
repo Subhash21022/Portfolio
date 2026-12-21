@@ -30,7 +30,7 @@ export const PORTFOLIO_DATA = {
     heroStatement:
       "Third-year B.Tech Artificial Intelligence & Machine Learning student building scalable full-stack systems, stateful AI agents, and interactive 3D web experiences.",
     heroSpecs: [
-      { label: 'INSTITUTION', value: "St. Joseph's College of Engineering, Chennai" },
+      { label: 'INSTITUTION', value: "St. Joseph's College of Engineering, OMR, Chennai-119" },
       { label: 'PROGRAM', value: 'B.Tech AI & Machine Learning • CGPA 8.06' },
       { label: 'FOCUS', value: 'Full-Stack • AI Agents • CP • 3D Modeling' },
     ],
@@ -46,13 +46,13 @@ export const PORTFOLIO_DATA = {
     headline:
       'ENGINEERING SCALABLE FULL-STACK SYSTEMS, AI AGENTS, AND INTERACTIVE WEB EXPERIENCES.',
     paragraphs: [
-      "I am Subhash B, a third-year B.Tech Artificial Intelligence and Machine Learning student at St. Joseph's College of Engineering (CGPA 8.06, expected graduation May 2028). Certified Meta Front-End Developer focused on building responsive React, TypeScript, and Node.js/FastAPI applications.",
+      "I am Subhash B, a third-year B.Tech Artificial Intelligence and Machine Learning student at St. Joseph's College of Engineering, OMR, Chennai-119 (CGPA 8.06, expected graduation May 2028). Certified Meta Front-End Developer focused on building responsive React, TypeScript, and Node.js/FastAPI applications.",
       'My technical interests span full-stack web architecture, stateful AI agent workflows, and interactive 3D/motion experiences—backed by open-source contributions in GSSoC 2026 and daily competitive programming on LeetCode and AtCoder.',
     ],
     quickStats: [
       {
         label: 'EDUCATION',
-        value: "St. Joseph's College of Engineering",
+        value: "St. Joseph's College of Engineering, OMR, Chennai-119",
         detail: 'B.Tech AIML • CGPA 8.06 • May 2028',
         targetId: 'about-education',
       },
@@ -86,7 +86,7 @@ export const PORTFOLIO_DATA = {
     ],
     education: {
       degree: 'B.Tech in Artificial Intelligence & Machine Learning',
-      institution: "St. Joseph's College of Engineering",
+      institution: "St. Joseph's College of Engineering, OMR, Chennai-119",
       location: 'Chennai, India',
       meta: '3rd Year',
       expectedGraduation: 'Expected Graduation: May 2028',
