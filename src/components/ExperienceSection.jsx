@@ -37,7 +37,7 @@ export default function ExperienceSection({ data }) {
       <div className="container">
         <div className="exp__header">
           <div>
-            <span className="section-label">05 // TRACK RECORD</span>
+            <span className="section-label">06 // TRACK RECORD</span>
             <h2 className="display-heading exp__title">EXPERIENCE &amp; ACHIEVEMENTS</h2>
           </div>
         </div>

@@ -133,6 +133,7 @@
 
 [data-theme='light'] .sec-bg--streaks .sec-bg__svg,
 [data-theme='light'] .sec-bg--projects .sec-bg__svg,
+[data-theme='light'] .sec-bg--datasets .sec-bg__svg,
 [data-theme='light'] .sec-bg--experience .sec-bg__svg,
 [data-theme='light'] .sec-bg--contact .sec-bg__svg {
   filter: invert(0.88) hue-rotate(180deg);

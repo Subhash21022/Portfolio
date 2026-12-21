@@ -12,6 +12,7 @@ import Hero from './components/Hero';
 import AboutSection from './components/AboutSection';
 import CodingStreaksSection from './components/CodingStreaksSection';
 import ProjectsSection from './components/ProjectsSection';
+import DatasetsSection from './components/DatasetsSection';
 import CertificationsSection from './components/CertificationsSection';
 import ExperienceSection from './components/ExperienceSection';
 import ContactFooter from './components/ContactFooter';
@@ -23,6 +24,7 @@ const SECTION_IDS = [
   'about',
   'streaks',
   'projects',
+  'datasets',
   'certifications',
   'experience',
   'contact',
@@ -301,6 +303,7 @@ export default function App() {
         />
         <CodingStreaksSection streaks={PORTFOLIO_DATA.codingStreaks} theme={theme} />
         <ProjectsSection projects={PORTFOLIO_DATA.projects} />
+        <DatasetsSection data={PORTFOLIO_DATA.kaggleDatasets} />
         <CertificationsSection certifications={PORTFOLIO_DATA.certifications} />
         <ExperienceSection data={PORTFOLIO_DATA.experienceAndAchievements} />
       </main>

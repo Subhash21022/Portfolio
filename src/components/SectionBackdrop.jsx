@@ -157,6 +157,22 @@ export default function SectionBackdrop({ variant }) {
     );
   }
 
+  if (variant === 'datasets') {
+    return (
+      <div ref={wrapRef} className="sec-bg sec-bg--datasets" aria-hidden="true">
+        <div className="sec-bg__tech-grid" />
+        <div className="sec-bg__glow sec-bg__glow--lime-left" />
+        <svg className="sec-bg__svg sec-bg__drift" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice">
+          <g className="sec-bg__spin" transform="translate(1250 180)">
+            <rect x="-110" y="-110" width="220" height="220" stroke="rgba(210, 255, 0, 0.08)" strokeWidth="1" strokeDasharray="6 8" />
+            <rect x="-72" y="-72" width="144" height="144" transform="rotate(45)" stroke="rgba(244, 244, 237, 0.055)" strokeWidth="1" />
+          </g>
+          <line x1="0" y1="740" x2="1440" y2="740" stroke="rgba(210, 255, 0, 0.07)" strokeWidth="1" strokeDasharray="6 10" />
+        </svg>
+      </div>
+    );
+  }
+
   if (variant === 'certs') {
     return (
       <div ref={wrapRef} className="sec-bg sec-bg--certs" aria-hidden="true">

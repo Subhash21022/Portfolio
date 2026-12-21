@@ -22,7 +22,7 @@ export default function ContactFooter({ profile, onNavigate }) {
       <SectionBackdrop variant="contact" />
       <div className="container">
         <div className="footer__top">
-          <span className="section-label">06 // CONTACT</span>
+          <span className="section-label">07 // CONTACT</span>
           <button
             type="button"
             className="footer__back-top"

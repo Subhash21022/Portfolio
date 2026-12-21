@@ -79,7 +79,7 @@ export default function CertificationsSection({ certifications }) {
       <div className="container certs__container">
         <div className="certs__header">
           <div className="certs__header-reveal">
-            <span className="section-label section-label--on-light">04 // CREDENTIALS</span>
+            <span className="section-label section-label--on-light">05 // CREDENTIALS</span>
             <h2 className="display-heading certs__title">CERTIFICATIONS &amp; PROGRAMS</h2>
           </div>
           <p className="certs__count certs__header-reveal">02 VERIFIED CREDENTIALS</p>
