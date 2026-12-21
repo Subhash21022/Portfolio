@@ -9,14 +9,6 @@ import './CodingStreaksSection.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
-function getIntensityOpacity(count) {
-  if (count <= 0) return 0;
-  if (count === 1) return 0.32;
-  if (count <= 3) return 0.56;
-  if (count <= 6) return 0.8;
-  return 1;
-}
-
 function computeMaxStreak(days, key) {
   let max = 0;
   let cur = 0;
@@ -34,7 +26,6 @@ function computeMaxStreak(days, key) {
 export default function CodingStreaksSection({ streaks, theme = 'dark' }) {
   const isLight = theme === 'light';
   const sectionRef = useRef(null);
-  const [hoveredCell, setHoveredCell] = useState(null);
   const [liveDays, setLiveDays] = useState(() => generateHeatmapData());
   const [liveGhMeta, setLiveGhMeta] = useState(null);
   const [liveAcSolved, setLiveAcSolved] = useState(null);
@@ -265,10 +256,9 @@ export default function CodingStreaksSection({ streaks, theme = 'dark' }) {
           ))}
         </div>
 
-        {/* 3 Separate Platform Cards (LeetCode, AtCoder, GitHub), each with its own Heatmap */}
+        {/* 3 Separate Platform Cards (LeetCode, AtCoder, GitHub) */}
         <div className="streaks__platforms">
           {platformsWithLive.map((platform) => {
-            const activeHover = hoveredCell?.key === platform.key ? hoveredCell : null;
             const LIGHT_ACCENTS = {
               leetcode: '#4d6800',
               atcoder: '#0369a1',
@@ -379,69 +369,7 @@ export default function CodingStreaksSection({ streaks, theme = 'dark' }) {
                   />
                 )}
 
-                {/* Dedicated Card Heatmap */}
-                <div className="streaks__card-heatmap">
-                  <div className="streaks__card-heatmap-head">
-                    <span className="streaks__card-heatmap-title">
-                      {streaks.heatmapWeeks}-WEEK ACTIVITY
-                    </span>
-                    <span className="streaks__card-heatmap-readout">
-                      {activeHover
-                        ? `${activeHover.date}: ${activeHover.count} ${platform.activityUnit}`
-                        : 'Hover cell'}
-                    </span>
-                  </div>
-
-                  <div className="streaks__card-heatmap-grid">
-                    {weekColumns.map((week, wIdx) => (
-                      <div key={wIdx} className="streaks__card-heatmap-col">
-                        {week.map((day) => {
-                          const count = day[platform.key] ?? 0;
-                          const opacity = getIntensityOpacity(count);
-                          return (
-                            <button
-                              key={day.date}
-                              type="button"
-                              className="streaks__card-cell"
-                              style={
-                                opacity > 0
-                                  ? { backgroundColor: effectiveAccent, opacity }
-                                  : undefined
-                              }
-                              onMouseEnter={() =>
-                                setHoveredCell({ key: platform.key, date: day.date, count })
-                              }
-                              onFocus={() =>
-                                setHoveredCell({ key: platform.key, date: day.date, count })
-                              }
-                              onMouseLeave={() => setHoveredCell(null)}
-                              aria-label={`${platform.name} ${day.date}: ${count} ${platform.activityUnit}`}
-                            />
-                          );
-                        })}
-                      </div>
-                    ))}
-                  </div>
-
-                  <div className="streaks__card-legend">
-                    <span>LESS</span>
-                    {[0, 1, 2, 4, 7].map((lvl) => (
-                      <span
-                        key={lvl}
-                        className="streaks__card-legend-cell"
-                        style={
-                          lvl > 0
-                            ? {
-                                backgroundColor: effectiveAccent,
-                                opacity: getIntensityOpacity(lvl),
-                              }
-                            : undefined
-                        }
-                      />
-                    ))}
-                    <span>MORE</span>
-                  </div>
-                </div>
+                {/* Topic / Language chips */}
 
                 <div className="streaks__topics">
                   {platform.recentTopics.map((topic) => (
