@@ -114,23 +114,6 @@ export default function DatasetsSection({ data }) {
                   {profile.handle} <ArrowUpRight size={14} aria-hidden="true" />
                 </span>
               </div>
-              <div className="datasets__profile-stats">
-                <span>
-                  <strong>{profile.totalDatasets}</strong> PUBLIC DATASETS
-                </span>
-                <span className="datasets__dot" aria-hidden="true">
-                  •
-                </span>
-                <span>
-                  <strong>{profile.totalUpvotes}</strong> TOTAL UPVOTES
-                </span>
-                <span className="datasets__dot" aria-hidden="true">
-                  •
-                </span>
-                <span>
-                  <strong>10.0</strong> USABILITY
-                </span>
-              </div>
             </a>
           )}
         </div>
