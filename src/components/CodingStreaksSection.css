@@ -329,85 +329,6 @@
   color: var(--ink-light-muted);
 }
 
-/* Integrated Per-Card Heatmap */
-.streaks__card-heatmap {
-  min-width: 0;
-  background: var(--surface-inset);
-  border: 1px solid var(--border-dark);
-  padding: 0.9rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-}
-
-.streaks__card-heatmap-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.5rem;
-  flex-wrap: wrap;
-}
-
-.streaks__card-heatmap-title {
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  color: var(--card-accent);
-}
-
-.streaks__card-heatmap-readout {
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  color: var(--ink-light-muted);
-}
-
-.streaks__card-heatmap-grid {
-  display: grid;
-  grid-template-columns: repeat(20, minmax(0, 1fr));
-  gap: 3px;
-}
-
-.streaks__card-heatmap-col {
-  display: grid;
-  grid-template-rows: repeat(7, 1fr);
-  gap: 3px;
-}
-
-.streaks__card-cell {
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  border: none;
-  padding: 0;
-  border-radius: 2px;
-  background: var(--surface-hover);
-  transition: transform 0.15s ease, outline 0.15s ease;
-}
-
-.streaks__card-cell:hover {
-  transform: scale(1.25);
-  outline: 1.5px solid var(--ink-light);
-  z-index: 2;
-}
-
-.streaks__card-legend {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 0.28rem;
-  font-family: var(--font-mono);
-  font-size: 0.56rem;
-  letter-spacing: 0.1em;
-  color: var(--ink-light-muted);
-}
-
-.streaks__card-legend-cell {
-  width: 9px;
-  height: 9px;
-  border-radius: 2px;
-  background: var(--surface-hover);
-}
-
 .streaks__topics {
   display: flex;
   flex-wrap: wrap;
@@ -438,14 +359,6 @@
   .streaks__platform-card:last-child {
     grid-column: 1 / -1;
   }
-
-  .streaks__card-heatmap-grid {
-    gap: 4px;
-  }
-
-  .streaks__card-heatmap-col {
-    gap: 4px;
-  }
 }
 
 @media (max-width: 960px) {
@@ -472,16 +385,6 @@
 
   .streaks__metrics-row {
     grid-template-columns: 1fr;
-  }
-
-  .streaks__card-heatmap-grid,
-  .streaks__card-heatmap-col {
-    gap: 2px;
-  }
-
-  .streaks__card-cell:hover {
-    transform: none;
-    outline: none;
   }
 }
 

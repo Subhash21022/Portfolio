@@ -55,11 +55,12 @@
   color: var(--ink-light);
   line-height: 1;
   white-space: nowrap;
-  transition: opacity 0.25s ease;
+  transition: color 0.25s ease, opacity 0.25s ease;
 }
 
-.navbar__brand:hover .navbar__monogram {
-  opacity: 0.85;
+.navbar__brand:hover .navbar__monogram,
+.navbar__brand:focus-visible .navbar__monogram {
+  color: var(--lime-text);
 }
 
 .navbar__status {
